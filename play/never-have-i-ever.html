@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Never Have I Ever · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* game-specific styles only */
+  .nh-top { margin-top: 0; }
+  .nh-meta { margin-top: 22px; }
+  .nh-lead, .ml-lead { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.4rem; line-height: 1; color: var(--muted); margin: 6px 0 0; }
+  .prompt { overflow-wrap: anywhere; }
+  .nh-last { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 1rem; }
+  .nh-undo { flex: none; cursor: pointer; background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 6px 10px; font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .nh-undo:hover { color: var(--text); border-color: var(--text); }
+  .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pick button {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 58px; padding: 10px 14px;
+    cursor: pointer; text-align: left; background: var(--surface); border: 1px solid var(--line);
+    font: 600 1.05rem var(--body); overflow-wrap: anywhere;
+  }
+  .pick button .ct { font: .8rem var(--mono); color: var(--muted); }
+  .pick button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .pick button.on .ct { color: var(--bg); }
+  .turnbar { margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#never-have-i-ever">← Rules</a>
+  <span class="game">Never Have I Ever</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="prompts.js"></script>
+<script src="never-have-i-ever.js"></script>
+</body>
+</html>

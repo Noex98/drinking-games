@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Higher or Lower · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  .hol-meta { display: flex; justify-content: space-between; gap: 10px; font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: -8px 0 14px; }
+  .hol-risk { margin: 0 0 6px; }
+  .hol-pair { gap: 18px; }
+  .hol-row { justify-content: flex-start; margin-top: 6px; }
+  @media (max-width: 380px) { .hol-pair .pcard.lg { width: 128px; height: 181px; } .hol-pair .pcard.lg .pip { font-size: 3.8rem; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#higher-or-lower">← Rules</a>
+  <span class="game">Higher or Lower</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="higher-or-lower.js"></script>
+</body>
+</html>

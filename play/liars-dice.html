@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liar's Dice · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* game-specific styles only */
+  .small { font-size: .85rem; }
+  .bid-box { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .bid-box .label { display: block; margin-top: 0; }
+  .bid-box p { margin: 6px 0 0; }
+  .bid-now { display: flex; align-items: center; gap: 12px; }
+  .bid-now .big { font-size: 3rem; }
+  .bid-box .total { text-align: right; }
+  .stepper .step-ctl { display: flex; align-items: center; gap: 10px; }
+  .face-val { display: flex; justify-content: center; }
+  .bid-preview { margin: 10px 0 0; color: var(--bad); min-height: 0; }
+  .bid-preview:empty { display: none; }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 10px; }
+  .tally .label { display: block; margin-top: 0; }
+  .tally .big { font-size: 3rem; }
+  .tally-face { height: 48px; display: flex; align-items: center; }
+  .reveal-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .reveal-row.loser .reveal-name span { color: var(--bad); }
+  .reveal-name { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+  .reveal-name small { font: .75rem var(--mono); text-transform: uppercase; }
+  .dice-row.tight { justify-content: flex-start; gap: 8px; margin: 8px 0 0; }
+  .result div { margin-bottom: 4px; }
+  #app .btn.danger:disabled { background: transparent; color: var(--muted); border-color: var(--line); }
+  @media (max-width: 400px) { .die.md { width: 50px; height: 50px; padding: 8px; } .dice-row { gap: 8px; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#liars-dice">← Rules</a>
+  <span class="game">Liar's Dice</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="liars-dice.js"></script>
+</body>
+</html>

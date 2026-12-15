@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pyramid · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0 4px; }
+  .pyr-row { display: flex; align-items: center; gap: 8px; }
+  .pyr-row .val { width: 22px; font: 600 .7rem var(--mono); color: var(--muted); text-align: right; }
+  .pyr-row .val.on { color: var(--accent); }
+  .pyr-row .pad { width: 22px; }
+  .pyr-now { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px 0 4px; }
+  .pyr-now .big { font-size: 2.6rem; }
+  .pyr-hand { display: flex; gap: 8px; justify-content: center; margin: 18px 0; flex-wrap: wrap; }
+  .pyr-hand .pcard.md { width: 72px; height: 102px; }
+  .pyr-hand .pcard.md .pip { font-size: 2rem; }
+  .pyr-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .pyr-pick .btn { margin: 0; padding: 16px 8px; overflow-wrap: anywhere; }
+  .slot { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  .slot-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .slot-head b { font-family: var(--display); font-size: 1.6rem; font-weight: 900; }
+  .ranks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+  .ranks button { cursor: pointer; padding: 11px 0; background: transparent; border: 1px solid var(--line); font: 600 .9rem var(--mono); }
+  .ranks button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .mem-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .9rem; }
+  @media (max-width: 400px) {
+    .pyr-row { gap: 5px; }
+    .pyr-row .val, .pyr-row .pad { width: 18px; }
+    .pyr-hand .pcard.md { width: 62px; height: 88px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#pyramid">← Rules</a>
+  <span class="game">Pyramid</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="pyramid.js"></script>
+</body>
+</html>

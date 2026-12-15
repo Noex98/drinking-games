@@ -1,0 +1,376 @@
+/* Theme explorations. Applied with ?theme=<name> (class t-<name> on <html>).
+   Nothing here applies unless a theme class is set. */
+
+@property --holo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* shared helpers */
+html[class*="t-"] .toc li[data-eq="cards"]   { --i: 0; }
+html[class*="t-"] .toc li:nth-child(even) { --odd: -1; }
+
+/* =========================================================
+   1. BLACKOUT — zero colour. Pure black, pure white, nothing else.
+   ========================================================= */
+html.t-blackout { --bg:#000; --surface:#000; --line:#fff; --text:#fff; --muted:#fff; --accent:#fff; }
+html.t-blackout .toc li a { border: 2px solid #fff !important; background: #000 !important; }
+html.t-blackout .toc li a:hover { background: #fff !important; }
+html.t-blackout .toc li a:hover * { color: #000 !important; stroke: #000; }
+html.t-blackout .toc .ic { border: 0; background: none; }
+html.t-blackout h1 { font-size: clamp(5rem, 30vw, 12rem); letter-spacing: -.03em; }
+html.t-blackout h1::after { content: ""; }
+html.t-blackout .play-tag { background: none !important; color: #fff !important; border: 1px solid #fff; }
+html.t-blackout .have label { border-width: 2px; }
+
+/* =========================================================
+   2. COLOUR-CODED — dark, but every category owns a colour.
+   ========================================================= */
+html.t-coded .toc li[data-eq="cards"]   { --c:#ff5a5f; }
+html.t-coded .toc li[data-eq="dice"]    { --c:#4da3ff; }
+html.t-coded .toc li[data-eq="cups"]    { --c:#ffd23f; }
+html.t-coded .toc li[data-eq="music"]   { --c:#c77dff; }
+html.t-coded .toc li[data-eq="nothing"] { --c:#3ddc97; }
+html.t-coded .toc li a { border-left: 6px solid var(--c) !important; }
+html.t-coded .toc .ic { background: var(--c); border-color: var(--c); }
+html.t-coded .toc .ic svg { stroke: #000; }
+html.t-coded .toc .ic svg .f { fill: #000; }
+html.t-coded .play-tag { background: var(--c) !important; }
+html.t-coded label[for="c-cards"]  { color:#ff5a5f; } html.t-coded label[for="c-dice"]    { color:#4da3ff; }
+html.t-coded label[for="c-cups"]   { color:#ffd23f; } html.t-coded label[for="c-music"]   { color:#c77dff; }
+html.t-coded label[for="c-nothing"]{ color:#3ddc97; }
+
+/* =========================================================
+   3. STICKER BOMB — loud blocks, thick outlines, hard shadows, slightly crooked.
+   ========================================================= */
+html.t-sticker { --bg:#5b2bff; --surface:#fff; --line:#000; --text:#000; --muted:#000; --accent:#fff; }
+html.t-sticker body { background: #5b2bff radial-gradient(#7b55ff 1.5px, transparent 1.6px) 0 0/18px 18px; }
+html.t-sticker h1 { color:#fff; -webkit-text-stroke: 3px #000; text-shadow: 6px 6px 0 #000; transform: rotate(-3deg); transform-origin: left; }
+html.t-sticker h1::after { color:#ffd23f; }
+html.t-sticker .toc li[data-eq="cards"]   { --c:#ff6b9d; }
+html.t-sticker .toc li[data-eq="dice"]    { --c:#ffd23f; }
+html.t-sticker .toc li[data-eq="cups"]    { --c:#3ddc97; }
+html.t-sticker .toc li[data-eq="music"]   { --c:#7cc6ff; }
+html.t-sticker .toc li[data-eq="nothing"] { --c:#ff8a3d; }
+html.t-sticker .toc { gap: 18px !important; }
+html.t-sticker .toc li a { background: var(--c) !important; border: 3px solid #000 !important; box-shadow: 6px 6px 0 #000; border-radius: 14px; transform: rotate(-.8deg); transition: transform .15s; }
+html.t-sticker .toc li:nth-child(even) a { transform: rotate(.9deg); }
+html.t-sticker .toc li a:hover { transform: rotate(0) scale(1.02); }
+html.t-sticker .toc .name { color:#000 !important; }
+html.t-sticker .toc .meta { color:#000; font-weight: 600; }
+html.t-sticker .toc .ic { background:#fff; border: 3px solid #000; border-radius: 50%; }
+html.t-sticker .toc .ic svg { stroke:#000; stroke-width: 2; }
+html.t-sticker .play-tag { background:#000 !important; color:#fff !important; border-radius: 6px; }
+html.t-sticker .fav { color:#000 !important; }
+html.t-sticker .search, html.t-sticker .have label { background:#fff; color:#000; border: 3px solid #000; box-shadow: 4px 4px 0 #000; border-radius: 10px; }
+html.t-sticker .have input:checked + label { background:#ffd23f; color:#000; border-color:#000; }
+html.t-sticker .howmany .lbl .pp, html.t-sticker #pc-out { color:#fff !important; }
+html.t-sticker .tabbar { background:#fff; border-top: 3px solid #000; }
+html.t-sticker .tabbar a.on { color:#5b2bff; border-top-color:#5b2bff; }
+
+/* =========================================================
+   4. ACID FLOOD — the accent becomes the whole world.
+   ========================================================= */
+html.t-acid { --bg:#d8ff3c; --surface:#0c0c0b; --line:#0c0c0b; --text:#0c0c0b; --muted:#3f4a14; --accent:#0c0c0b; }
+html.t-acid h1 { font-size: clamp(5rem, 28vw, 12rem); }
+html.t-acid .toc li a { background:#0c0c0b !important; border-color:#0c0c0b !important; }
+html.t-acid .toc .name { color:#d8ff3c !important; }
+html.t-acid .toc .meta { color:#a9c92c; }
+html.t-acid .toc .ic { background:#d8ff3c; border:0; }
+html.t-acid .toc .ic svg { stroke:#0c0c0b; }
+html.t-acid .play-tag { background:#d8ff3c !important; color:#0c0c0b !important; }
+html.t-acid .fav { color:#d8ff3c !important; }
+html.t-acid .search { background: transparent; border: 2px solid #0c0c0b; }
+html.t-acid .have label { border: 2px solid #0c0c0b; }
+html.t-acid .have input:checked + label { color:#d8ff3c; }
+html.t-acid .tabbar { border-top: 2px solid #0c0c0b; }
+
+/* =========================================================
+   5. FELT TABLE — green baize, every game is a playing card.
+   ========================================================= */
+html.t-felt { --bg:#0d4a30; --surface:#fbf7ec; --line:rgba(255,255,255,.22); --text:#f4ecd8; --muted:#b9c9b5; --accent:#e8c35a; }
+html.t-felt body {
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0,0,0,.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #0d4a30;
+  background-attachment: fixed;
+}
+html.t-felt .toc li[data-eq="cards"]   { --suit:"\2660"; --sc:#161616; }
+html.t-felt .toc li[data-eq="dice"]    { --suit:"\2666"; --sc:#c0261d; }
+html.t-felt .toc li[data-eq="cups"]    { --suit:"\2665"; --sc:#c0261d; }
+html.t-felt .toc li[data-eq="music"]   { --suit:"\2663"; --sc:#161616; }
+html.t-felt .toc li[data-eq="nothing"] { --suit:"\2665"; --sc:#c0261d; }
+html.t-felt .toc li a { background: #fbf7ec !important; border: 0 !important; border-radius: 12px; box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 12px 24px rgba(0,0,0,.35); overflow: hidden; }
+html.t-felt .toc li a::before { content: var(--suit); position: absolute; right: 52px; top: 50%; transform: translateY(-50%); font-size: 88px; line-height: 1; color: var(--sc); opacity: .09; }
+html.t-felt .toc .name { color: var(--sc) !important; }
+html.t-felt .toc .meta { color: #6b6457; }
+html.t-felt .toc .ic { background: none; border: 1.5px solid var(--sc); border-radius: 8px; }
+html.t-felt .toc .ic svg { stroke: var(--sc); }
+html.t-felt .toc .ic svg .f { fill: var(--sc); }
+html.t-felt .play-tag { background: #c0261d !important; color: #fff !important; border-radius: 4px; }
+html.t-felt .fav { color: #c0261d !important; }
+html.t-felt .search { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.18); border-radius: 10px; }
+html.t-felt .have label { border-radius: 999px; border-color: rgba(255,255,255,.3); }
+html.t-felt .have input:checked + label { background:#e8c35a; border-color:#e8c35a; color:#0d4a30; }
+html.t-felt .tabbar { background: #0a3a26; border-top-color: rgba(255,255,255,.12); }
+
+/* =========================================================
+   6. RISO PRINT — two inks, paper grain, misregistered print.
+   ========================================================= */
+html.t-riso { --bg:#f1ead9; --surface:transparent; --line:#0078bf; --text:#0b5ea8; --muted:#5a86b8; --accent:#ff48b0; }
+html.t-riso body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #f1ead9;
+}
+html.t-riso h1 { color: #ff48b0; text-shadow: 5px 4px 0 rgba(0,120,191,.85); mix-blend-mode: multiply; transform: rotate(-1.5deg); }
+html.t-riso h1::after { color: #0078bf; }
+html.t-riso .toc li a { background: transparent !important; border: 2px solid #0078bf !important; }
+html.t-riso .toc li:nth-child(3n+1) a { transform: translateX(-2px) rotate(-.3deg); }
+html.t-riso .toc .name { color: #0b5ea8 !important; text-shadow: 2px 2px 0 rgba(255,72,176,.7); }
+html.t-riso .toc .ic { border: 0; background: radial-gradient(#ff48b0 1.2px, transparent 1.4px) 0 0/5px 5px, rgba(255,72,176,.35); }
+html.t-riso .toc .ic svg { stroke: #0078bf; stroke-width: 2; mix-blend-mode: multiply; }
+html.t-riso .play-tag { background: #ff48b0 !important; color: #f1ead9 !important; mix-blend-mode: multiply; }
+html.t-riso .fav { color: #ff48b0 !important; }
+html.t-riso .search { background: transparent; border: 2px solid #0078bf; }
+html.t-riso .have label { border: 2px solid #0078bf; }
+html.t-riso .have input:checked + label { background:#ff48b0; border-color:#ff48b0; color:#f1ead9; }
+html.t-riso .tabbar { background: #f1ead9; border-top: 2px solid #0078bf; }
+
+/* =========================================================
+   7. NEON SIGN — glowing tubes in a dark bar, the headline flickers.
+   ========================================================= */
+html.t-neon { --bg:#060508; --surface:transparent; --line:#2a2433; --text:#fff; --muted:#9a8fb0; --accent:#ff2bd6; }
+html.t-neon body { background: radial-gradient(ellipse at 50% -10%, #2a0d33 0%, #060508 60%) fixed; }
+html.t-neon h1 { color: #ffe9fb; text-shadow: 0 0 4px #fff, 0 0 12px #ff2bd6, 0 0 28px #ff2bd6, 0 0 60px #ff2bd6; animation: neon-flicker 5s infinite; }
+html.t-neon h1::after { color: #2bf0ff; text-shadow: 0 0 10px #2bf0ff, 0 0 30px #2bf0ff; }
+@keyframes neon-flicker { 0%,18%,22%,25%,53%,57%,100% { opacity: 1; } 20%,24%,55% { opacity: .35; } }
+html.t-neon .toc li[data-eq="cards"]   { --c:#ff2bd6; }
+html.t-neon .toc li[data-eq="dice"]    { --c:#2bf0ff; }
+html.t-neon .toc li[data-eq="cups"]    { --c:#ffe62b; }
+html.t-neon .toc li[data-eq="music"]   { --c:#a05bff; }
+html.t-neon .toc li[data-eq="nothing"] { --c:#39ff88; }
+html.t-neon .toc li a { background: transparent !important; border: 2px solid var(--c) !important; border-radius: 16px; box-shadow: 0 0 6px var(--c), 0 0 22px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 30%, transparent); }
+html.t-neon .toc .name { color: #fff !important; text-shadow: 0 0 6px var(--c), 0 0 16px var(--c); }
+html.t-neon .toc .meta { color: color-mix(in srgb, var(--c) 70%, #fff); }
+html.t-neon .toc .ic { background: none; border: 0; }
+html.t-neon .toc .ic svg { stroke: var(--c); stroke-width: 2; filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c)); }
+html.t-neon .toc .ic svg .f { fill: var(--c); }
+html.t-neon .play-tag { background: transparent !important; color: var(--c) !important; border: 1px solid var(--c); box-shadow: 0 0 8px var(--c); text-shadow: 0 0 6px var(--c); border-radius: 4px; }
+html.t-neon .fav { color: var(--c) !important; text-shadow: 0 0 8px var(--c); }
+html.t-neon .search { background: rgba(255,255,255,.03); border-radius: 12px; }
+html.t-neon .have label { border-radius: 999px; }
+html.t-neon .have input:checked + label { background: #ff2bd6; border-color: #ff2bd6; color: #fff; box-shadow: 0 0 16px #ff2bd6; }
+html.t-neon .tabbar { background: rgba(6,5,8,.92); }
+html.t-neon .tabbar a.on { text-shadow: 0 0 8px #ff2bd6; }
+
+/* =========================================================
+   8. BAR TAB — the whole app is a receipt from the bar.
+   ========================================================= */
+html.t-receipt { --bg:#fbfaf5; --surface:transparent; --line:#bdb8aa; --text:#1e1e1e; --muted:#6b675d; --accent:#1e1e1e; --display: var(--mono); --body: var(--mono); }
+html.t-receipt body { background: #2b2724; }
+html.t-receipt .mast, html.t-receipt main, html.t-receipt .foot { max-width: 440px !important; background: #fbfaf5; }
+html.t-receipt main { padding-bottom: 24px; }
+html.t-receipt h1 { font-size: 2.6rem; text-align: center; letter-spacing: .12em; padding-top: 36px; }
+html.t-receipt h1::before { content: "* "; } html.t-receipt h1::after { content: " *"; color: inherit; }
+html.t-receipt .mast::after { content: "BAR NO. 0042 · TABLE 7 · OPEN TAB"; display: block; text-align: center; font: .7rem var(--mono); color: #6b675d; padding: 10px 0 22px; border-bottom: 1px dashed #bdb8aa; margin-bottom: 0; }
+html.t-receipt .mast { padding-bottom: 22px; }
+html.t-receipt main { padding-top: 1px; }
+html.t-receipt .toc { gap: 0 !important; }
+html.t-receipt .toc li a { background: transparent !important; border: 0 !important; border-bottom: 1px dashed #bdb8aa !important; padding-left: 0 !important; }
+html.t-receipt .toc .name { font-size: 1.05rem !important; letter-spacing: .04em; font-weight: 600; }
+html.t-receipt .toc .ic { width: 36px !important; height: 36px !important; border: 0; background: none; }
+html.t-receipt .toc .ic svg { stroke: #1e1e1e; width: 24px; height: 24px; }
+html.t-receipt .play-tag { background: none !important; color: #1e1e1e !important; padding: 0 !important; }
+html.t-receipt .play-tag::before { content: "["; } html.t-receipt .play-tag::after { content: "]"; }
+html.t-receipt .search { border: 1px dashed #1e1e1e; background: none; }
+html.t-receipt .have label { border: 1px solid #1e1e1e; }
+html.t-receipt .have input:checked + label { background: #1e1e1e; color: #fbfaf5; }
+html.t-receipt .foot { padding: 18px 24px 110px !important; border: 0 !important; }
+html.t-receipt .foot::before { content: ""; display: block; height: 46px; margin: 0 auto 10px; width: 80%;
+  background: repeating-linear-gradient(90deg, #1e1e1e 0 2px, transparent 2px 4px, #1e1e1e 4px 7px, transparent 7px 8px, #1e1e1e 8px 9px, transparent 9px 12px); }
+html.t-receipt .tabbar { background: #fbfaf5; border-top: 1px dashed #1e1e1e; }
+
+/* =========================================================
+   9. SWISS POSTER — white, black, one red. Numbers instead of pictures.
+   ========================================================= */
+html.t-swiss { --bg:#fff; --surface:#fff; --line:#000; --text:#000; --muted:#555; --accent:#ff2a1a; }
+html.t-swiss h1 { color: #ff2a1a; font-size: clamp(6rem, 34vw, 14rem); letter-spacing: -.05em; line-height: .75; }
+html.t-swiss h1::after { color: #000; }
+html.t-swiss .toc { counter-reset: g; gap: 0 !important; }
+html.t-swiss .toc li { counter-increment: g; }
+html.t-swiss .toc li a { background: #fff !important; border: 0 !important; border-top: 3px solid #000 !important; }
+html.t-swiss .toc .ic { border: 0; background: none; }
+html.t-swiss .toc .ic svg { display: none; }
+html.t-swiss .toc .ic::before { content: counter(g, decimal-leading-zero); font: 900 2.2rem/1 var(--display); color: #ff2a1a; }
+html.t-swiss .play-tag { background: #ff2a1a !important; color: #fff !important; }
+html.t-swiss .search { border: 3px solid #000; background: #fff; }
+html.t-swiss .have label { border: 2px solid #000; }
+html.t-swiss .have input:checked + label { background: #000; border-color: #000; color: #fff; }
+html.t-swiss .tabbar { background: #fff; border-top: 3px solid #000; }
+html.t-swiss .tabbar a.on { color: #ff2a1a; border-top-color: #ff2a1a; }
+
+/* =========================================================
+   10. HOLO FOIL — trading-card foil. Borders and titles shimmer.
+   ========================================================= */
+html.t-holo { --bg:#0b0b10; --surface:#14141a; --line:#2a2a33; --text:#f4f4ff; --muted:#9a9ab0; --accent:#9ff0ff; }
+html.t-holo h1 { background: linear-gradient(100deg, #ff71ce, #fffb96 25%, #05ffa1 45%, #01cdfe 65%, #b967ff 85%, #ff71ce) 0 0/200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holo-slide 6s linear infinite; }
+html.t-holo h1::after { color: #fff; }
+@keyframes holo-slide { to { background-position: 200% 0; } }
+@keyframes holo-spin { to { --holo: 360deg; } }
+html.t-holo .toc li a {
+  border: 2px solid transparent !important; border-radius: 14px;
+  background: linear-gradient(#14141a, #14141a) padding-box, conic-gradient(from var(--holo), #ff71ce, #fffb96, #05ffa1, #01cdfe, #b967ff, #ff71ce) border-box !important;
+  animation: holo-spin 4s linear infinite;
+}
+html.t-holo .toc li:nth-child(2n) a { animation-delay: -1s; } html.t-holo .toc li:nth-child(3n) a { animation-delay: -2.3s; }
+html.t-holo .toc .name { background: linear-gradient(100deg, #fff 20%, #c9f4ff 40%, #ffd6f5 55%, #fff 75%) 0 0/250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: holo-slide 5s linear infinite; }
+html.t-holo .toc .ic { border: 0; border-radius: 10px; background: conic-gradient(from 200deg, #ff71ce, #fffb96, #05ffa1, #01cdfe, #b967ff, #ff71ce); }
+html.t-holo .toc .ic svg { stroke: #0b0b10; stroke-width: 1.8; }
+html.t-holo .toc .ic svg .f { fill: #0b0b10; }
+html.t-holo .play-tag { background: linear-gradient(90deg, #05ffa1, #01cdfe) !important; color: #0b0b10 !important; border-radius: 4px; }
+html.t-holo .search { border-radius: 12px; }
+html.t-holo .have label { border-radius: 999px; }
+html.t-holo .have input:checked + label { background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe); border-color: transparent; color: #0b0b10; }
+
+/* =========================================================
+   11. POUR — the page is a glass of beer. Bubbles rise, foam drifts.
+   ========================================================= */
+html.t-pour { --bg:#140d05; --surface:rgba(20,13,5,.78); --line:rgba(255,190,80,.35); --text:#fff6e0; --muted:#d9bf8f; --accent:#ffb627; }
+html.t-pour body { background: #140d05; }
+html.t-pour body::before {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 46vh; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,.55) 2px, transparent 3px),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,.45) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 10%, rgba(255,255,255,.5) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.4) 1px, transparent 2px),
+    linear-gradient(to top, #8a3f00, #d9790b 45%, #f5a623);
+  background-size: 120px 180px, 90px 140px, 150px 220px, 70px 110px, 100% 100%;
+  animation: bubbles 7s linear infinite;
+}
+html.t-pour body::after {
+  content: ""; position: fixed; left: -10%; right: -10%; bottom: calc(46vh - 22px); height: 44px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, #fff8e6 0 18px, transparent 19px) 0 0/40px 44px repeat-x, linear-gradient(transparent 60%, #fff8e6 60%);
+  filter: drop-shadow(0 -2px 0 rgba(255,255,255,.4));
+  animation: foam 9s linear infinite;
+}
+@keyframes bubbles { to { background-position: 0 -180px, 0 -140px, 0 -220px, 0 -110px, 0 0; } }
+@keyframes foam { to { transform: translateX(40px); } }
+html.t-pour .mast, html.t-pour main, html.t-pour .foot { position: relative; z-index: 1; }
+html.t-pour h1 { color: #fff6e0; }
+html.t-pour .toc li a { background: rgba(20,13,5,.82) !important; border: 1px solid rgba(255,190,80,.35) !important; border-radius: 12px; }
+html.t-pour .toc .ic { background: #ffb627; border: 0; border-radius: 10px; }
+html.t-pour .toc .ic svg { stroke: #140d05; }
+html.t-pour .toc .ic svg .f { fill: #140d05; }
+html.t-pour .search { background: rgba(20,13,5,.85); border-radius: 12px; }
+html.t-pour .have label { background: rgba(20,13,5,.85); border-radius: 999px; }
+html.t-pour .have input:checked + label { background: #ffb627; color: #140d05; }
+html.t-pour .tabbar { background: rgba(20,13,5,.95); }
+
+/* =========================================================
+   12. PASTEL PARTY — soft, round, friendly. The opposite of a dark bar.
+   ========================================================= */
+html.t-pastel { --bg:#f4efff; --surface:#fff; --line:#e2d9fb; --text:#2b2540; --muted:#7a7294; --accent:#ff6fa5; }
+html.t-pastel .toc li[data-eq="cards"]   { --c:#ffd6e3; }
+html.t-pastel .toc li[data-eq="dice"]    { --c:#d6ecff; }
+html.t-pastel .toc li[data-eq="cups"]    { --c:#fff0bf; }
+html.t-pastel .toc li[data-eq="music"]   { --c:#e6dbff; }
+html.t-pastel .toc li[data-eq="nothing"] { --c:#d2f5e3; }
+html.t-pastel h1 { text-transform: none; font-size: clamp(4rem, 20vw, 8rem); }
+html.t-pastel .toc { gap: 12px !important; }
+html.t-pastel .toc li a { background: var(--c) !important; border: 0 !important; border-radius: 22px; }
+html.t-pastel .toc .name { text-transform: none; }
+html.t-pastel .toc .ic { background: #fff; border: 0; border-radius: 16px; box-shadow: 0 4px 12px rgba(43,37,64,.08); }
+html.t-pastel .toc .ic svg { stroke: #2b2540; }
+html.t-pastel .play-tag { background: #2b2540 !important; color: #fff !important; border-radius: 999px; padding: 3px 9px !important; }
+html.t-pastel .search { background: #fff; border: 0; border-radius: 999px; box-shadow: 0 4px 16px rgba(43,37,64,.07); }
+html.t-pastel .have label { border-radius: 999px; background: #fff; border-color: transparent; }
+html.t-pastel .have input:checked + label { background: #2b2540; color: #fff; border-color: #2b2540; }
+html.t-pastel .tabbar { background: #fff; border-top: 0; box-shadow: 0 -6px 20px rgba(43,37,64,.06); }
+html.t-pastel .tabbar a.on { border-top-color: transparent; }
+
+/* =========================================================
+   13. NEON LITE — the neon sign, turned down. Thin tubes, soft glow, no flicker.
+   ========================================================= */
+html.t-neonlite { --bg:#09080c; --surface:rgba(255,255,255,.025); --line:#26222e; --text:#f3f0f7; --muted:#8f88a0; --accent:#ff4fd8; }
+html.t-neonlite body { background: radial-gradient(ellipse at 50% -20%, #1d0d24 0%, #09080c 55%) fixed #09080c; }
+html.t-neonlite h1 { color: #fff; text-shadow: 0 0 22px rgba(255,79,216,.35); }
+html.t-neonlite h1::after { color: #3fe6ff; text-shadow: 0 0 12px rgba(63,230,255,.6); }
+html.t-neonlite .toc li[data-eq="cards"]   { --c:#ff4fd8; }
+html.t-neonlite .toc li[data-eq="dice"]    { --c:#3fe6ff; }
+html.t-neonlite .toc li[data-eq="cups"]    { --c:#ffe14d; }
+html.t-neonlite .toc li[data-eq="music"]   { --c:#a873ff; }
+html.t-neonlite .toc li[data-eq="nothing"] { --c:#4dff9a; }
+html.t-neonlite .toc li a { background: rgba(255,255,255,.02) !important; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent) !important; border-radius: 14px; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 14%, transparent); transition: box-shadow .2s, border-color .2s; }
+html.t-neonlite .toc li a:hover { border-color: var(--c) !important; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 35%, transparent); }
+html.t-neonlite .toc li a:hover .name { color: #fff !important; }
+html.t-neonlite .toc .ic { background: none; border: 0; }
+html.t-neonlite .toc .ic svg { stroke: var(--c); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 70%, transparent)); }
+html.t-neonlite .toc .ic svg .f { fill: var(--c); }
+html.t-neonlite .play-tag { background: transparent !important; color: var(--c) !important; border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 4px; }
+html.t-neonlite .fav { color: var(--muted); }
+html.t-neonlite .search { border-radius: 12px; }
+html.t-neonlite .have label { border-radius: 999px; }
+html.t-neonlite .have input:checked + label { background: #ff4fd8; border-color: #ff4fd8; color: #09080c; box-shadow: 0 0 12px rgba(255,79,216,.4); }
+html.t-neonlite .tabbar { background: rgba(9,8,12,.94); }
+html.t-neonlite .tabbar a.on { text-shadow: 0 0 8px rgba(255,79,216,.6); }
+html.t-neonlite .detail .page h3, html.t-neonlite .rules li::before { text-shadow: 0 0 10px rgba(255,79,216,.45); }
+
+/* Neon lite: the category buttons are the legend — each one wears its category's colour */
+html.t-neonlite { --k-cards:#ff5a5a; --k-dice:#3fe6ff; --k-cups:#ffe14d; --k-music:#a873ff; --k-nothing:#4dff9a; }
+html.t-neonlite .toc li[data-eq="cards"] { --c: var(--k-cards); }
+html.t-neonlite label[for="c-cards"]   { --k: var(--k-cards); }
+html.t-neonlite label[for="c-dice"]    { --k: var(--k-dice); }
+html.t-neonlite label[for="c-cups"]    { --k: var(--k-cups); }
+html.t-neonlite label[for="c-music"]   { --k: var(--k-music); }
+html.t-neonlite label[for="c-nothing"] { --k: var(--k-nothing); }
+html.t-neonlite .have label[for^="c-"]:not([for="c-all"]) { color: var(--k); border-color: color-mix(in srgb, var(--k) 55%, transparent); }
+html.t-neonlite .have input:checked + label[for^="c-"]:not([for="c-all"]) { background: var(--k); border-color: var(--k); color: #09080c; box-shadow: 0 0 12px color-mix(in srgb, var(--k) 45%, transparent); }
+html.t-neonlite .have input:checked + label[for="c-all"] { background: #f3f0f7; border-color: #f3f0f7; color: #09080c; box-shadow: none; }
+html.t-neonlite .have input#phone:checked + label.phonechip { background: var(--k-nothing); border-color: var(--k-nothing); color: #09080c; box-shadow: 0 0 12px rgba(77,255,154,.45); }
+html.t-neonlite .have label.phonechip { color: var(--k-nothing); border-color: rgba(77,255,154,.55); }
+html.t-neonlite .toc .play-tag { color: var(--c) !important; border: 0 !important; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 60%, transparent)); }
+
+/* =========================================================
+   Neon lite, de-slopped. Removes the common AI-UI tells:
+   no glow (text-shadow / box-shadow / drop-shadow), no purple radial haze,
+   no pill chips, no big soft radii, no wall of neon borders.
+   Colour only carries meaning: category colour on the icon and its filter button,
+   one pink accent for actions.
+   ========================================================= */
+html.t-neonlite { --bg:#0b0a0d; --surface:#131217; --line:#27242d; --text:#f1eee8; --muted:#a6a1b0; --accent:#ff4fb8;
+  --k-cards:#ff6b6b; --k-dice:#4cc9f0; --k-cups:#ffd447; --k-music:#b388ff; --k-nothing:#5ee6a0; }
+html.t-neonlite body { background: #0b0a0d !important; }
+html.t-neonlite h1 { text-shadow: none !important; }
+html.t-neonlite h1::after { color: var(--accent) !important; text-shadow: none !important; }
+html.t-neonlite .toc li[data-eq="dice"]    { --c: var(--k-dice); }
+html.t-neonlite .toc li[data-eq="cups"]    { --c: var(--k-cups); }
+html.t-neonlite .toc li[data-eq="music"]   { --c: var(--k-music); }
+html.t-neonlite .toc li[data-eq="nothing"] { --c: var(--k-nothing); }
+html.t-neonlite .toc li a { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 6px; box-shadow: none !important; }
+html.t-neonlite .toc li a:hover { border-color: var(--c) !important; box-shadow: none !important; }
+html.t-neonlite .toc .ic svg { filter: none !important; }
+html.t-neonlite .toc .play-tag { filter: none !important; }
+html.t-neonlite .search { border-radius: 6px; }
+html.t-neonlite .have label { border-radius: 6px !important; border-color: var(--line) !important; box-shadow: none !important; }
+html.t-neonlite .have input:checked + label[for^="c-"]:not([for="c-all"]) { border-color: var(--k) !important; box-shadow: none !important; }
+html.t-neonlite .have input:checked + label[for="c-all"] { border-color: #f1eee8 !important; }
+html.t-neonlite .phone-opt input:checked + label .box { background: var(--accent); border-color: var(--accent); }
+html.t-neonlite .tabbar { background: #0b0a0d; }
+html.t-neonlite .tabbar a.on { text-shadow: none !important; }
+html.t-neonlite .detail .page h3, html.t-neonlite .rules li::before { text-shadow: none !important; }
+
+/* =========================================================
+   Rounded everything (applies to every theme; loaded last so it wins).
+   Big boxes 14px, controls 10px, small bits 6px, toggles/thumbs fully round.
+   ========================================================= */
+html .toc li a, html .page, html .detail .page, html details.more { border-radius: 14px !important; }
+html .search, html .have label, html .play-btn, html .newgame, html .crew, html .crew-list input, html .crew-list .x, html .crew-add,
+html .editor input, html .editor textarea, html .catpick label, html .ed-del, html .phone-opt .box ~ span, html .fav { border-radius: 10px !important; }
+html .phone-opt .box { border-radius: 6px !important; }
+html .toc .ic { border-radius: 12px !important; }
+html #pc::-webkit-slider-thumb { border-radius: 50% !important; }
+html #pc::-moz-range-thumb { border-radius: 50% !important; }
+html #pc::-webkit-slider-runnable-track { border-radius: 4px; }
+html .tabbar a { border-radius: 0 0 10px 10px; }
+html table.cmp { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+html .detail .close { border-radius: 0; }

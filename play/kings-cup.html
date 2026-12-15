@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King's Cup · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* The ring: face-down cards around the cup. --size drives everything. */
+  .ring { --size: min(300px, 82vw); position: relative; width: var(--size); height: var(--size); margin: 4px auto 6px; }
+  .ring .slot {
+    position: absolute; left: 50%; top: 50%; width: 12px; height: 22px; margin: -11px 0 0 -6px; padding: 0; cursor: pointer;
+    background: #1b1b19; border: 2px solid var(--card); border-radius: 2px;
+    transform: rotate(var(--a)) translateY(calc(var(--size) / -2 + 16px));
+  }
+  .ring .slot:hover { border-color: var(--accent); }
+  .ring .slot.gone { background: none; border: 1px solid var(--line); cursor: default; }
+  .ring.locked .slot { cursor: default; }
+  .cup { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .cup .glass { width: 72px; height: 84px; margin: 0 auto 8px; border: 3px solid var(--text); border-top: none; position: relative; }
+  .cup .level { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); transition: height .4s; }
+  .cup .count { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .cup .count b { color: var(--text); }
+
+  .turn-head { text-align: center; }
+  .turn-head .title { word-break: break-word; }
+  .last { text-align: center; color: var(--muted); font-size: .9rem; margin: 0 0 4px; }
+
+  /* reveal */
+  .reveal { text-align: center; }
+  .reveal .stage { min-height: 220px; margin: 4px 0 6px; }
+  .reveal .prompt { margin: 6px 0 10px; }
+  .reveal .what { font-size: 1.15rem; margin: 0 0 6px; }
+  .reveal .what b { color: var(--accent); font-weight: 600; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+  .pick .btn { margin: 0; padding: 14px 8px; overflow-wrap: anywhere; }
+  .rule-input {
+    width: 100%; margin-top: 12px; font: inherit; font-size: 1.05rem; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); padding: 14px; outline: none; resize: none;
+  }
+  .rule-input:focus { border-color: var(--accent); }
+  .result { text-align: left; }
+
+  /* table state */
+  .state { margin-top: 26px; border-top: 1px solid var(--line); }
+  .state .label { margin-top: 18px; }
+  .state ol, .state ul { margin: 0; padding: 0; list-style: none; }
+  .state li { padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .state li .by { display: block; font: .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .state ol { counter-reset: r; }
+  .state ol li { counter-increment: r; padding-left: 30px; position: relative; }
+  .state ol li::before { content: counter(r); position: absolute; left: 0; top: 8px; font: 600 .85rem var(--mono); color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#kings-cup">← Rules</a>
+  <span class="game">King's Cup</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="kings-cup.js"></script>
+</body>
+</html>

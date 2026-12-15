@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111; color: #eee; font: 15px/1.4 "IBM Plex Mono", monospace; }
+  header { padding: 40px 28px 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+  h1 { font: 900 clamp(3rem, 9vw, 6rem)/.85 "Big Shoulders Display", sans-serif; text-transform: uppercase; margin: 0; }
+  h2 { font: 900 2rem/.9 "Big Shoulders Display", sans-serif; text-transform: uppercase; margin: 48px 28px 6px; }
+  .note { color: #888; margin: 0 28px 20px; }
+  button { font: 600 .8rem "IBM Plex Mono", monospace; text-transform: uppercase; padding: 10px 14px; background: #eee; color: #111; border: 0; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; padding: 0 28px 40px; }
+  figure { margin: 0; }
+  .frame { aspect-ratio: 375 / 812; width: 100%; border-radius: 26px; overflow: hidden; border: 6px solid #2a2a2a; background: #000; position: relative; }
+  .frame img { width: 100%; display: block; }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 375px; height: 812px; border: 0; transform-origin: 0 0; }
+  figcaption { padding: 12px 4px 0; }
+  figcaption b { font: 900 1.5rem/1 "Big Shoulders Display", sans-serif; text-transform: uppercase; display: block; }
+  figcaption span { color: #999; font-size: .8rem; }
+  .meter { display: inline-block; margin-left: 6px; letter-spacing: 2px; color: #d8ff3c; }
+  figcaption a { color: #eee; font-size: .75rem; }
+  .small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .small .frame { border-width: 4px; border-radius: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick a vibe</h1>
+  <button id="live">Make them live</button>
+</header>
+<p class="note">Same app, same layout, twelve worlds. Sorted from no colour to all the colour. "Live" runs each one for real, so you see the animations (Neon flickers, Holo shimmers, Pour bubbles).</p>
+<div class="grid" id="big"></div>
+<h2>Same look, other accent colours</h2>
+<p class="note">The current design with only the accent colour swapped.</p>
+<div class="grid small" id="small"></div>
+<script>
+const T = [
+  ['neonlite','Neon lite','The neon sign turned down. Now the default.',2],
+  ['blackout','Blackout','Zero colour. Black, white, nothing else.',0],
+  ['receipt','Bar tab','The app is a receipt from the bar.',0],
+  ['swiss','Swiss poster','White, black, one red. Numbers, not pictures.',1],
+  ['coded','Colour-coded','Dark, and every category owns a colour.',2],
+  ['felt','Felt table','Green baize. Every game is a playing card.',2],
+  ['riso','Riso print','Two inks on grainy paper, slightly misprinted.',2],
+  ['holo','Holo foil','Trading-card foil. Borders shimmer. (animated)',3],
+  ['neon','Neon sign','Glowing tubes in a dark bar. Headline flickers. (animated)',3],
+  ['pour','Pour','The page is a glass of beer. Bubbles rise. (animated)',3],
+  ['pastel','Pastel party','Soft, round, friendly. The opposite of a dark bar.',3],
+  ['acid','Acid flood','The accent becomes the whole world.',4],
+  ['sticker','Sticker bomb','Loud blocks, thick outlines, crooked on purpose.',5],
+];
+const A = ['Lime (now)','Yellow','Hot pink','Ice blue','Orange','Red','Violet','Mint','Wine + gold','Light paper'];
+const big = document.getElementById('big'), small = document.getElementById('small');
+T.forEach(([id, name, line, n]) => big.insertAdjacentHTML('beforeend',
+  `<figure><div class="frame" data-id="${id}"><img src="shots/${id}.jpg" alt="${name}"></div>
+   <figcaption><b>${name}<span class="meter">${'●'.repeat(n) + '○'.repeat(5-n)}</span></b><span>${line}</span><br>
+   <a href="../?theme=${id}" target="_blank">Open full screen ↗</a></figcaption></figure>`));
+A.forEach((name, i) => small.insertAdjacentHTML('beforeend',
+  `<figure><div class="frame"><img src="shots/a${String(i+1).padStart(2,'0')}.jpg" alt="${name}"></div><figcaption><span>${name}</span></figcaption></figure>`));
+function fit() { document.querySelectorAll('.frame iframe').forEach(f => f.style.transform = `scale(${f.parentElement.clientWidth / 375})`); }
+document.getElementById('live').onclick = e => {
+  document.querySelectorAll('#big .frame').forEach(fr => { fr.innerHTML = `<iframe src="../?theme=${fr.dataset.id}" loading="lazy" title="${fr.dataset.id}"></iframe>`; });
+  e.target.remove(); fit();
+};
+addEventListener('resize', fit);
+</script>
+</body>
+</html>

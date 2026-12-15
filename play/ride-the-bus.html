@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ride the Bus · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* game-specific styles only */
+  .small { font-size: .85rem; }
+  .rtb-line { margin: 4px 0 0; }
+  .rtb-status { min-height: 1.5em; margin: 8px 0 0; text-align: center; font-family: var(--mono); font-size: .85rem; }
+  .result .big { margin: 0 0 4px; }
+  .result.win .big { color: var(--accent); }
+  .result.lose .big { color: var(--bad); }
+  .rtb-stage { min-height: 150px; margin: 4px 0; }
+  .prompt { margin: 14px 0 6px; }
+  .choice-row.suits .btn { font-size: 1.8rem; padding: 14px 4px; line-height: 1; }
+  .choice-row.suits .btn:nth-child(2), .choice-row.suits .btn:nth-child(3) { color: var(--bad); }
+  .choice-row .btn.ghost { border-color: var(--text); }
+  .choice-row .btn.rtb-red { color: var(--bad); }
+
+  /* pyramid */
+  .pyr { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 4px; }
+  .pyr-row { display: grid; grid-template-columns: 54px 1fr 54px; align-items: center; }
+  .pyr-val { font: .7rem var(--mono); color: var(--muted); text-transform: uppercase; }
+  .pyr-cards { display: flex; justify-content: center; gap: 8px; }
+  .pyr-match { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .pyr-match-cards { display: flex; gap: 6px; }
+
+  /* hands */
+  .hand-line { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .hand-name { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 6px; }
+  .hand-name .muted { font: .75rem var(--mono); }
+  .hand-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hand-cards .pcard.sm { width: 40px; height: 57px; }
+  .hand-cards .pcard.sm .pip { font-size: 1.1rem; }
+  .hand-cards .pcard.sm .ix { font-size: .75rem; top: 4px; left: 5px; }
+
+  /* bus row */
+  .bus-row { display: grid; gap: 8px; margin: 12px auto 4px; max-width: 380px; }
+  .bus-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .bus-slot .pcard.sm { width: 100%; max-width: 62px; height: auto; aspect-ratio: 52 / 74; }
+  .bus-slot .pcard.next { outline: 3px solid var(--text); outline-offset: 2px; }
+  .bus-num { font: .65rem var(--mono); color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#ride-the-bus">← Rules</a>
+  <span class="game">Ride the Bus</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="ride-the-bus.js"></script>
+</body>
+</html>

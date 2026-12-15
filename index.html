@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3.8">
+<link rel="stylesheet" href="themes/themes.css?v=6">
+<script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
+</head>
+<body>
+
+<header class="mast">
+  <a href="#players" class="crew" aria-label="Players"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.2 13.7c.4-.1.9-.2 1.3-.2 2.8 0 4.5 2.3 4.5 5.4"/></svg><span id="crew-n">0</span></a>
+  <h1 class="v-games">Games</h1>
+  <h1 class="v-favs">Favourites</h1>
+  <h1 class="v-mine">My games</h1>
+</header>
+
+<main>
+  <a class="newgame v-mine" href="#create">+ New game</a>
+  <input type="search" id="q" class="search" placeholder="Search" autocomplete="off">
+  <div class="have" role="radiogroup" aria-label="Category">
+    <input type="radio" name="cat" id="c-all" value="all" class="sr" checked><label for="c-all">All</label>
+    <input type="radio" name="cat" id="c-cards" value="cards" class="sr"><label for="c-cards">Cards</label>
+    <input type="radio" name="cat" id="c-dice" value="dice" class="sr"><label for="c-dice">Dice</label>
+    <input type="radio" name="cat" id="c-cups" value="cups" class="sr"><label for="c-cups">Cups</label>
+    <input type="radio" name="cat" id="c-music" value="music" class="sr"><label for="c-music">Music</label>
+    <input type="radio" name="cat" id="c-nothing" value="nothing" class="sr"><label for="c-nothing">No gear</label>
+  </div>
+  <div class="phone-opt">
+    <input type="checkbox" id="phone" class="sr"><label for="phone"><span class="box" aria-hidden="true"></span><span>On the phone</span></label>
+  </div>
+
+  <div class="howmany">
+    <label for="pc" class="lbl" aria-label="Players"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></label>
+    <input type="range" id="pc" min="1" max="12" step="1" value="1" aria-valuetext="Any">
+    <output for="pc" id="pc-out">Any</output>
+  </div>
+
+  <ol class="toc">
+    <li data-eq="cards"><a href="#ride-the-bus"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Ride the Bus</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–8</span></a></li>
+    <li data-eq="cards"><a href="#kings-cup"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">King's Cup</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–12</span></a></li>
+    <li data-eq="dice"><a href="#liars-dice"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Liar's Dice</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–6</span></a></li>
+    <li data-eq="dice"><a href="#mia"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Mia</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–10</span></a></li>
+    <li data-eq="cups"><a href="#beer-pong"><span class="name">Beer Pong</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–4</span></a></li>
+    <li data-eq="nothing"><a href="#never-have-i-ever"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Never Have I Ever</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
+    <li data-eq="cups"><a href="#flip-cup"><span class="name">Flip Cup</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>6–16</span></a></li>
+    <li data-eq="cups"><a href="#rage-cage"><span class="name">Rage Cage</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>6+</span></a></li>
+    <li data-eq="cups"><a href="#quarters"><span class="name">Quarters</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
+    <li data-eq="cards"><a href="#pyramid"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Pyramid</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–10</span></a></li>
+    <li data-eq="cards"><a href="#higher-or-lower"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Higher or Lower</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2+</span></a></li>
+    <li data-eq="cards"><a href="#screw-the-dealer"><span class="name">Screw the Dealer</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–8</span></a></li>
+    <li data-eq="nothing"><a href="#most-likely-to"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Most Likely To</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
+    <li data-eq="nothing"><a href="#paranoia"><span class="name">Paranoia</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>4+</span></a></li>
+    <li data-eq="music"><a href="#opus"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Opus</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–12</span></a></li>
+    <li data-eq="music"><a href="#thunderstruck"><span class="name">Thunderstruck</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
+  </ol>
+  <p class="empty" id="empty" hidden>No games match that.</p>
+</main>
+
+<!-- ===================== GAME PAGES ===================== -->
+
+<section id="ride-the-bus" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Ride the Bus</h2>
+  <p class="aka">one deck · 2–8 players</p>
+  <a class="play-btn" href="play/ride-the-bus.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li><b>Four questions.</b> Red/black, higher/lower, inside/outside, suit. Wrong: drink 1–4.</li>
+    <li><b>The pyramid.</b> Flip 4–3–2–1 cards. Match yours: give sips.</li>
+    <li><b>The bus.</b> Most cards left: red or black down a row. Wrong: drink, restart.</li>
+  </ol>
+  <h3>Versions</h3>
+  <table class="cmp">
+    <thead><tr><th></th><th>Standard</th><th>Long bus</th><th>Ten-card</th><th>Dorm rules</th></tr></thead>
+    <tbody>
+      <tr><th>Questions</th><td>4</td><td>4</td><td>4</td><td class="d">5</td></tr>
+      <tr><th>Bus length</th><td>5</td><td class="d">7</td><td class="d">10</td><td class="d">7</td></tr>
+      <tr><th>Face card restarts</th><td>no</td><td>no</td><td>no</td><td class="d">yes</td></tr>
+    </tbody>
+  </table>
+</article></section>
+
+<section id="kings-cup" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>King's Cup</h2>
+  <p class="aka">one deck, one cup · 3–12 players</p>
+  <a class="play-btn" href="play/kings-cup.html">Play →</a>
+  <h3>The cards</h3>
+  <dl class="cards">
+    <dt>A</dt><dd><b>Waterfall.</b> Stop after the person before you.</dd>
+    <dt>2</dt><dd><b>You.</b></dd>
+    <dt>3</dt><dd><b>Me.</b></dd>
+    <dt>4</dt><dd><b>Floor.</b> Last to touch it drinks.</dd>
+    <dt>5</dt><dd><b>Guys.</b></dd>
+    <dt>6</dt><dd><b>Girls.</b></dd>
+    <dt>7</dt><dd><b>Heaven.</b> Last to point up drinks.</dd>
+    <dt>8</dt><dd><b>Mate.</b> Drinks when you do.</dd>
+    <dt>9</dt><dd><b>Rhyme.</b></dd>
+    <dt>10</dt><dd><b>Categories.</b></dd>
+    <dt>J</dt><dd><b>Make a rule.</b></dd>
+    <dt>Q</dt><dd><b>Questions.</b> Answer only in questions.</dd>
+    <dt>K</dt><dd><b>King's cup.</b> Pour some in. 4th king drinks it.</dd>
+  </dl>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Break the ring: drink.</li>
+    <li>5, 6: Thumb master, Never have I ever.</li>
+    <li>8: Date or Straight.</li>
+  </ul></details>
+</article></section>
+
+<section id="liars-dice" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Liar's Dice</h2>
+  <p class="aka">5 dice + cup each · 2–6 players</p>
+  <a class="play-btn" href="play/liars-dice.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Roll under your cup. Peek.</li>
+    <li>Bid on the whole table: "four threes". Each bid goes higher.</li>
+    <li>Or call <b>"liar"</b>. Lift cups. Bid true: caller drinks. False: bidder drinks.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Ones wild.</li>
+    <li>Lose a die instead. Last with dice wins.</li>
+  </ul></details>
+</article></section>
+
+<section id="mia" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Mia</h2>
+  <p class="aka">two dice, one cup · 2–10 players</p>
+  <a class="play-btn" href="play/mia.html">Play →</a>
+  <h3>Scoring</h3>
+  <p>High die first. Order: 31 lowest … 65, then doubles 11–66, then <b>21 (Mia)</b> beats all.</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Roll in secret. Announce a higher score. Lying allowed.</li>
+    <li>Next player: beat it, or lift the cup.</li>
+    <li>Caught lying: drink. Truth: caller drinks. Mia: double.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>32: everyone drinks.</li>
+    <li>Lives instead of drinks.</li>
+  </ul></details>
+</article></section>
+
+<section id="beer-pong" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Beer Pong</h2>
+  <p class="aka">20 cups, 2 balls · 2–4 players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Two teams, 10 cups each in a triangle.</li>
+    <li>Take turns throwing. Hit: they drink that cup.</li>
+    <li>Clear their cups to win. Losers drink what's left.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Elbows behind the table.</li>
+    <li>Both hit: balls back.</li>
+    <li>Bounce: two cups, can be swatted.</li>
+    <li>1–2 re-racks per game.</li>
+  </ul></details>
+</article></section>
+
+<section id="never-have-i-ever" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Never Have I Ever</h2>
+  <p class="aka">nothing needed · 3+ players</p>
+  <a class="play-btn" href="play/never-have-i-ever.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>"Never have I ever…" Done it? Drink.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Ten fingers, drop one. Out at zero.</li>
+    <li>Drinkers tell the story.</li>
+  </ul></details>
+</article></section>
+
+<section id="flip-cup" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Flip Cup</h2>
+  <p class="aka">a cup each · 6–16 players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Two teams, facing each other.</li>
+    <li>Drink, then flip your cup upside down from the table edge. Next teammate goes.</li>
+    <li>First team done wins.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Best of 3 or 5.</li>
+    <li>Losers drink again.</li>
+  </ul></details>
+</article></section>
+
+<section id="rage-cage" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Rage Cage</h2>
+  <p class="aka">many cups, 2 balls · 6+ players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Full cups in the middle, big cup in the centre. Two empty cups start opposite.</li>
+    <li>Bounce into your cup until you make it. Pass left.</li>
+    <li>Catch the player on your right: stack them. They drink a middle cup.</li>
+    <li>Last cup stacked: drink the big one.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>First bounce in: pass to anyone.</li>
+    <li>Several hidden big cups.</li>
+  </ul></details>
+</article></section>
+
+<section id="quarters" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Quarters</h2>
+  <p class="aka">one cup, one coin · 3+ players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Bounce a coin into the cup.</li>
+    <li>In: someone drinks, go again. Miss: pass.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Three in a row: make a rule.</li>
+    <li>Speed: two cups, two coins.</li>
+  </ul></details>
+</article></section>
+
+<section id="pyramid" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Pyramid</h2>
+  <p class="aka">one deck · 3–10 players</p>
+  <a class="play-btn" href="play/pyramid.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Four cards each. Memorise, turn down.</li>
+    <li>Pyramid 5–4–3–2–1 face down. Flip from the bottom.</li>
+    <li>Claim a match: give drinks (row 1 = 1, row 2 = 2…). Bluffing allowed.</li>
+    <li>Called out: liar drinks double, else caller does.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Name your cards at the end. Drink per miss.</li>
+    <li>4 rows.</li>
+  </ul></details>
+</article></section>
+
+<section id="higher-or-lower" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Higher or Lower</h2>
+  <p class="aka">one deck · 2+ players</p>
+  <a class="play-btn" href="play/higher-or-lower.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Flip a card. Next: higher or lower?</li>
+    <li>Right: continue or pass. Wrong: drink 1 per card in the row, new row.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Same rank = wrong.</li>
+    <li>Aces high, low, or either.</li>
+  </ul></details>
+</article></section>
+
+<section id="screw-the-dealer" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Screw the Dealer</h2>
+  <p class="aka">one deck · 3–8 players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Guess the top card's rank. Wrong: dealer says higher/lower, guess again.</li>
+    <li>1st guess right: dealer drinks 4. 2nd: 2.</li>
+    <li>Both wrong: drink the difference.</li>
+    <li>Cards go face up. 3 misses in a row: new dealer.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Has a ruder name.</li>
+    <li>1st-guess hit: 5.</li>
+  </ul></details>
+</article></section>
+
+<section id="most-likely-to" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Most Likely To</h2>
+  <p class="aka">nothing needed · 3+ players</p>
+  <a class="play-btn" href="play/most-likely-to.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>"Who's most likely to…?" Count of three, point.</li>
+    <li>Drink once per finger on you.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Most votes drinks and asks next.</li>
+  </ul></details>
+</article></section>
+
+<section id="paranoia" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Paranoia</h2>
+  <p class="aka">nothing needed · 4+ players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Whisper a "who here…" question to your left.</li>
+    <li>They say a name out loud.</li>
+    <li>Named person drinks to hear the question.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Coin flip instead of drinking.</li>
+  </ul></details>
+</article></section>
+
+<section id="opus" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Opus</h2>
+  <p class="aka">"Opus" by Eric Prydz · 1–2 dice · 3–12 players</p>
+  <a class="play-btn" href="play/opus.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Circle. 1 die (2 if 5+ players), opposite sides. Start the song.</li>
+    <li>Holding a die? Keep rolling.</li>
+    <li><b>1:</b> pass left. <b>6:</b> pass right. <b>3:</b> sip.</li>
+    <li>Beat drops: holders finish their drink.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>1: pass to anyone.</li>
+    <li>Shot at the drop.</li>
+    <li>No sip on 3.</li>
+    <li>Three dice.</li>
+    <li>Mix in other build-up songs.</li>
+  </ul></details>
+</article></section>
+
+<section id="thunderstruck" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Thunderstruck</h2>
+  <p class="aka">"Thunderstruck" by AC/DC · 3+ players</p>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Circle. Play the song.</li>
+    <li>On "thunder", start drinking. Next "thunder": next person.</li>
+  </ol>
+  <details class="more"><summary>Variations</summary>
+  <ul class="vars">
+    <li>Everyone sips each "thunder".</li>
+    <li>Switch direction each chorus.</li>
+  </ul></details>
+</article></section>
+
+<section id="players" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Players</h2>
+  <ol id="crew-list" class="crew-list"></ol>
+  <button type="button" id="crew-add" class="crew-add">+ Add player</button>
+  <button type="button" id="crew-clear" class="ed-del">Clear all</button>
+</article></section>
+
+<section id="create" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2 id="ed-title">New game</h2>
+  <form id="ed" class="editor" autocomplete="off">
+    <label class="f">Name<input type="text" name="name" maxlength="40" required placeholder=""></label>
+    <fieldset class="f"><legend>Category</legend><div class="catpick">
+      <input type="radio" name="eq" id="e-cards" value="cards" class="sr" checked><label for="e-cards">Cards</label>
+      <input type="radio" name="eq" id="e-dice" value="dice" class="sr"><label for="e-dice">Dice</label>
+      <input type="radio" name="eq" id="e-cups" value="cups" class="sr"><label for="e-cups">Cups</label>
+      <input type="radio" name="eq" id="e-music" value="music" class="sr"><label for="e-music">Music</label>
+      <input type="radio" name="eq" id="e-nothing" value="nothing" class="sr"><label for="e-nothing">No gear</label>
+    </div></fieldset>
+    <div class="f two">
+      <label>Players from<input type="number" name="min" min="1" max="99" value="3" inputmode="numeric"></label>
+      <label>to<input type="number" name="max" min="1" max="99" inputmode="numeric" placeholder="no limit"></label>
+    </div>
+    <label class="f">Rules<textarea name="rules" rows="6" required placeholder="One rule per line"></textarea></label>
+    <p class="err" id="ed-err"></p>
+    <button type="submit" class="play-btn as-btn">Save game</button>
+    <button type="button" class="ed-del" id="ed-del" hidden>Delete this game</button>
+  </form>
+</article></section>
+
+<nav class="tabbar" aria-label="Menu">
+  <a href="#" data-view="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg><span>Games</span></a>
+  <a href="#favourites" data-view="favs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 12.9a4.9 4.9 0 0 1 7-6.9l.7.7.7-.7a4.9 4.9 0 0 1 7 6.9z"/></svg><span>Favourites</span><b class="count" id="fav-count" hidden></b></a>
+  <a href="#mine" data-view="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M12 8v8M8 12h8"/></svg><span>My games</span></a>
+</nav>
+<footer class="foot">18+ · Drink responsibly</footer>
+
+<script>
+// ---------- state ----------
+const q = document.getElementById('q');
+const slider = document.getElementById('pc');
+const toc = document.querySelector('.toc');
+const FKEY = 'hr.favs', CKEY = 'hr.custom';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+let favs = new Set(load(FKEY, []));
+let mine = load(CKEY, []);
+let items = [];
+let view = 'games';
+let editing = null; // id of the custom game being edited
+const PERSON = '<svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>';
+const EQ = { cards: 'cards', dice: 'dice', cups: 'cups', music: 'music', nothing: 'no gear' };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const playersText = g => g.max ? (g.max === g.min ? `${g.min} players` : `${g.min}–${g.max} players`) : `${g.min}+ players`;
+
+
+// ---------- icons: one line drawing per game, category icon for your own games ----------
+const DOT = (x, y) => `<circle cx="${x}" cy="${y}" r="1.1" class="f"/>`;
+const ICONS = {
+  'ride-the-bus': '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M12 3v8M7 15h1M16 15h1"/><circle cx="8" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>',
+  'kings-cup': '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 16h14"/>',
+  'liars-dice': '<rect x="2.5" y="9" width="10" height="10" rx="2"/>' + DOT(5.5, 12) + DOT(9.5, 16) + '<rect x="11.5" y="4" width="10" height="10" rx="2"/>' + DOT(14.5, 7) + DOT(16.5, 9) + DOT(18.5, 11),
+  'mia': '<path d="M5 4h14l-2.2 15H7.2z"/><path d="M4 4h16"/><rect x="9" y="14" width="6" height="6" rx="1.2"/>' + DOT(12, 17),
+  'beer-pong': '<path d="M5 10h14l-1.6 10H6.6z"/><path d="M5.6 13.5h12.8"/><circle cx="16.5" cy="4.5" r="2.2"/>',
+  'never-have-i-ever': '<path d="M8 13V6.5a1.5 1.5 0 013 0V11M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7.5c0 4-2.6 7-6.2 7-2.6 0-4.4-1.3-5.8-3.6L3.4 13a1.6 1.6 0 012.7-1.7L8 14"/>',
+  'flip-cup': '<path d="M3.5 15.5l9-9 5 5-9 9z" transform="rotate(0)"/><path d="M12.5 6.5l5 5M4 21h16"/><path d="M19 4l2-2M20.5 7.5h2"/>',
+  'rage-cage': '<circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="12" cy="15" r="3.5"/><circle cx="12" cy="15" r="1.2"/><path d="M4 21h16"/>',
+  'quarters': '<ellipse cx="12" cy="16" rx="8" ry="3.5"/><path d="M4 16v-2c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5v2"/><path d="M12 3v4M10 5l2 2 2-2"/>',
+  'pyramid': '<rect x="9.5" y="2.5" width="5" height="6" rx=".8"/><rect x="6.5" y="9.5" width="5" height="6" rx=".8"/><rect x="12.5" y="9.5" width="5" height="6" rx=".8"/><rect x="3.5" y="16.5" width="5" height="6" rx=".8"/><rect x="9.5" y="16.5" width="5" height="6" rx=".8"/><rect x="15.5" y="16.5" width="5" height="6" rx=".8"/>',
+  'higher-or-lower': '<rect x="6" y="3" width="12" height="18" rx="1.6"/><path d="M12 7v4M10 9l2-2 2 2M12 13v4M10 15l2 2 2-2"/>',
+  'screw-the-dealer': '<rect x="5" y="3" width="14" height="18" rx="1.6"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.8-2.5 2-2.5 3.8"/>' + DOT(12, 17),
+  'most-likely-to': '<circle cx="17" cy="7" r="3"/><path d="M12.5 20c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5.5"/><path d="M2.5 13h8M7.5 10l3 3-3 3"/>',
+  'paranoia': '<path d="M4 5h16v11H11l-4 3.5V16H4z"/>' + DOT(8.5, 10.5) + DOT(12, 10.5) + DOT(15.5, 10.5),
+  'thunderstruck': '<path d="M13.5 2L5 13.5h6L9.5 22 19 10h-6.5z"/>',
+  'opus': '<path d="M3 20v-2M6.5 20v-3M10 20v-5M13.5 20v-7M17 20v-10M20.5 20V4"/>',
+  cards: '<rect x="5" y="3" width="14" height="18" rx="1.6"/><path d="M12 8.5l3 3.5-3 3.5-3-3.5z"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/>' + DOT(8.5, 8.5) + DOT(12, 12) + DOT(15.5, 15.5),
+  cups: '<path d="M5 6h14l-1.8 14H6.8z"/><path d="M5.6 10h12.8"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  nothing: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M10.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6"/>',
+};
+function addIcon(li) {
+  const a = li.querySelector('a');
+  if (!a || a.querySelector('.ic')) return;
+  const span = document.createElement('span');
+  span.className = 'ic';
+  span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[li.dataset.id] || ICONS[li.dataset.eq] || ICONS.cards}</svg>`;
+  a.prepend(span);
+}
+
+// ---------- search ----------
+function buildItems() {
+  items = [...toc.querySelectorAll('li')].map(li => {
+    setRange(li);
+    addIcon(li);
+    const page = document.getElementById(li.dataset.id);
+    return { li, text: (li.textContent + ' ' + (li.dataset.eq || '') + ' ' + (EQ[li.dataset.eq] || '') + ' ' + (page ? page.textContent : '')).toLowerCase() };
+  });
+}
+q.addEventListener('input', () => {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  const v = +slider.value;
+  const n = v === 1 ? 0 : v; // 1 = any, 12 = 12 or more
+  const pc = v === 12 ? '12+' : String(v);
+  for (const { li, text } of items) {
+    const min = +li.dataset.min || 1, max = +li.dataset.max || Infinity;
+    li.classList.toggle('nofit', view === 'games' && n > 0 && (n < min || n > max));
+    const hit = words.every(w => text.includes(w));
+    li.classList.toggle('miss', !hit);
+    if (hit && getComputedStyle(li).display !== 'none') shown++;
+  }
+  const empty = document.getElementById('empty');
+  empty.hidden = shown > 0;
+  empty.textContent =
+    view === 'favs' ? (favs.size ? 'No matches.' : 'Tap ♡ on a game.') :
+    view === 'mine' ? (mine.length ? 'No matches.' : 'No games yet.') :
+    'No matches.';
+});
+document.querySelectorAll('.have input, #phone').forEach(i => i.addEventListener('change', () => q.dispatchEvent(new Event('input'))));
+const PKEY = 'hr.players-count';
+function showCount() {
+  const v = +slider.value, txt = v === 1 ? 'Any' : v === 12 ? '12+' : String(v);
+  document.getElementById('pc-out').textContent = txt;
+  slider.setAttribute('aria-valuetext', v === 1 ? 'Any number of players' : txt + ' players');
+  slider.style.setProperty('--fill', ((v - 1) / 11 * 100) + '%');
+  slider.classList.toggle('any', v === 1);
+}
+const saved = +load(PKEY, 1);
+slider.value = saved >= 1 && saved <= 12 ? saved : 1;
+showCount();
+slider.addEventListener('input', () => { showCount(); localStorage.setItem(PKEY, JSON.stringify(+slider.value)); q.dispatchEvent(new Event('input')); });
+// player range for each card, read from its "3–8 players" / "3+ players" text
+function setRange(li) {
+  const m = (li.querySelector('.meta')?.textContent || '').match(/(\d+)(?:[–-](\d+))?(\+)?/);
+  if (m) { li.dataset.min = m[1]; li.dataset.max = m[2] || (m[3] ? '' : m[1]); }
+}
+
+// ---------- favourites (stored on this device only) ----------
+function favBtn(id) {
+  const b = el('button', 'fav'); b.type = 'button'; b.dataset.id = id;
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); favs.has(id) ? favs.delete(id) : favs.add(id); saveFavs(); });
+  return b;
+}
+function paintFavs() {
+  document.querySelectorAll('.fav').forEach(b => {
+    const on = favs.has(b.dataset.id);
+    b.classList.toggle('on', on);
+    b.textContent = on ? '♥︎' : '♡';
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (on ? 'Remove from' : 'Add to') + ' favourites');
+  });
+  items.forEach(({ li }) => li.classList.toggle('is-fav', favs.has(li.dataset.id)));
+  const c = document.getElementById('fav-count'); c.hidden = !favs.size; c.textContent = favs.size;
+  q.dispatchEvent(new Event('input'));
+}
+function saveFavs() { localStorage.setItem(FKEY, JSON.stringify([...favs])); paintFavs(); }
+
+// ---------- custom games (stored on this device only) ----------
+function renderMine() {
+  document.querySelectorAll('.toc li.is-mine, .detail.mine-page').forEach(n => n.remove());
+  const nav = document.querySelector('.tabbar');
+  for (const g of mine) {
+    const li = el('li'); li.dataset.eq = g.eq; li.dataset.id = g.id; li.className = 'is-mine';
+    const a = el('a'); a.href = '#' + g.id;
+    a.append(el('span', 'mine-tag', 'Yours'), el('span', 'name', g.name), Object.assign(el('span', 'meta'), { innerHTML: PERSON + playersText(g).replace(' players', '') }));
+    li.append(a, favBtn(g.id));
+    toc.prepend(li);
+
+    const sec = el('section', 'detail mine-page'); sec.id = g.id;
+    const page = el('article', 'page');
+    const close = el('a', 'close', '← Back'); close.href = '#';
+    const edit = el('a', 'edit', 'Edit'); edit.href = '#create'; edit.addEventListener('click', () => { editing = g.id; });
+    const rules = el('ol', 'rules'); g.rules.forEach(r => rules.append(el('li', null, r)));
+    page.append(close, el('h2', null, g.name), el('p', 'aka', `${EQ[g.eq]} · ${playersText(g)}`), el('h3', null, 'Rules'), rules);
+    page.append(edit, favBtn(g.id));
+    page.lastChild.classList.add('fav-page');
+    sec.append(page);
+    nav.before(sec);
+  }
+  buildItems();
+  paintFavs();
+}
+function saveMine() { localStorage.setItem(CKEY, JSON.stringify(mine)); renderMine(); }
+
+const form = document.getElementById('ed');
+const lines = s => s.split('\n').map(x => x.replace(/^\s*(\d+[.)]|[-*•])\s*/, '').trim()).filter(Boolean);
+function fillEditor() {
+  const g = mine.find(x => x.id === editing);
+  form.reset();
+  document.getElementById('ed-err').textContent = '';
+  document.getElementById('ed-title').textContent = g ? 'Edit game' : 'New game';
+  document.getElementById('ed-del').hidden = !g;
+  if (g) {
+    form.name.value = g.name; form.eq.value = g.eq; form.min.value = g.min; form.max.value = g.max || '';
+    form.rules.value = g.rules.join('\n');
+  }
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('ed-err');
+  const name = form.name.value.trim(), rules = lines(form.rules.value);
+  const min = Math.max(1, parseInt(form.min.value, 10) || 1);
+  const max = parseInt(form.max.value, 10) || null;
+  if (!name) return (err.textContent = 'Give your game a name.');
+  if (!rules.length) return (err.textContent = 'Write at least one rule.');
+  if (max && max < min) return (err.textContent = 'The player range goes the wrong way.');
+  const g = { id: editing || 'my-' + Date.now().toString(36), name, eq: form.eq.value, min, max, rules };
+  const i = mine.findIndex(x => x.id === g.id);
+  if (i >= 0) mine[i] = g; else mine.unshift(g);
+  editing = null;
+  saveMine();
+  location.hash = g.id;
+});
+document.getElementById('ed-del').addEventListener('click', () => {
+  const g = mine.find(x => x.id === editing);
+  if (!g || !confirm(`Delete "${g.name}"? This can't be undone.`)) return;
+  mine = mine.filter(x => x.id !== g.id);
+  favs.delete(g.id); localStorage.setItem(FKEY, JSON.stringify([...favs]));
+  editing = null;
+  saveMine();
+  location.hash = 'mine';
+});
+
+// ---------- the crew: one shared player list (games read the same 'hr.players') ----------
+const CREW = 'hr.players';
+let crew = load(CREW, []);
+const crewList = document.getElementById('crew-list');
+const crewCount = () => crew.filter(n => (n || '').trim()).length;
+function saveCrew(syncSlider) {
+  localStorage.setItem(CREW, JSON.stringify(crew));
+  const n = crewCount();
+  document.getElementById('crew-n').textContent = n;
+  document.querySelector('.crew').classList.toggle('is-none', !n);
+  if (syncSlider && n >= 2) { slider.value = Math.min(n, 12); showCount(); localStorage.setItem(PKEY, JSON.stringify(+slider.value)); q.dispatchEvent(new Event('input')); }
+}
+function renderCrew(focusLast) {
+  if (!crew.length) crew = [''];
+  crewList.replaceChildren(...crew.map((name, i) => {
+    const li = el('li');
+    const inp = Object.assign(el('input'), { type: 'text', value: name, placeholder: `Player ${i + 1}`, maxLength: 16, autocomplete: 'off' });
+    inp.addEventListener('input', () => { crew[i] = inp.value; saveCrew(true); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCrew(); } });
+    const x = Object.assign(el('button', 'x', '✕'), { type: 'button' });
+    x.setAttribute('aria-label', 'Remove player');
+    x.addEventListener('click', () => { crew.splice(i, 1); saveCrew(true); renderCrew(); });
+    li.append(inp, x);
+    return li;
+  }));
+  if (focusLast) crewList.querySelector('li:last-child input').focus();
+}
+function addCrew() { if (crew.length >= 20) return; crew.push(''); saveCrew(); renderCrew(true); }
+document.getElementById('crew-add').addEventListener('click', addCrew);
+document.getElementById('crew-clear').addEventListener('click', () => { if (!crewCount() || confirm('Remove all players?')) { crew = ['']; saveCrew(); slider.value = 1; showCount(); localStorage.setItem(PKEY, '1'); q.dispatchEvent(new Event('input')); renderCrew(); } });
+saveCrew(true);
+
+// ---------- views: #favourites, #mine, or the catalog ----------
+// keep the list's scroll position when going into a game page and back
+let returnY = 0, prevHash = location.hash.slice(1);
+document.addEventListener('click', e => { if (e.target.closest('.toc a, .newgame')) returnY = scrollY; }, true);
+function back() { return view === 'favs' ? 'favourites' : view === 'mine' ? 'mine' : ''; }
+function route() {
+  const hash = location.hash.slice(1);
+  if (hash === 'favourites') view = 'favs';
+  else if (hash === 'mine') view = 'mine';
+  else if (!hash) view = 'games';
+  if (hash === 'players') { crew = load(CREW, []); renderCrew(); }
+  if (hash === 'create') fillEditor(); else if (!mine.some(g => g.id === hash)) editing = null;
+  const wasPage = prevHash && !['favourites', 'mine'].includes(prevHash);
+  const isList = !hash || hash === 'favourites' || hash === 'mine';
+  prevHash = hash;
+  document.body.dataset.view = view;
+  if (wasPage && isList) requestAnimationFrame(() => window.scrollTo(0, returnY));
+  document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.view === view));
+  q.dispatchEvent(new Event('input'));
+}
+document.addEventListener('click', e => {
+  const close = e.target.closest('.detail .close');
+  if (!close) return;
+  e.preventDefault();
+  location.hash = back();
+  if (!back()) history.replaceState(null, '', location.pathname + location.search);
+  route();
+});
+document.querySelector('.newgame').addEventListener('click', () => { editing = null; });
+document.querySelectorAll('.tabbar a').forEach(a => a.addEventListener('click', () => { returnY = 0; window.scrollTo(0, 0); }));
+window.addEventListener('hashchange', route);
+
+// ---------- start ----------
+toc.querySelectorAll('li').forEach(li => {
+  const id = li.querySelector('a').getAttribute('href').slice(1);
+  li.dataset.id = id;
+  li.appendChild(favBtn(id));
+  const page = document.getElementById(id);
+  if (page) page.querySelector('.page').appendChild(favBtn(id)).classList.add('fav-page');
+});
+renderMine();
+route();
+</script>
+</body>
+</html>

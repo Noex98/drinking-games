@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opus · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  .opus-top { display: flex; justify-content: flex-end; align-items: baseline; }
+  .opus-clock { font: 600 1rem var(--mono); color: var(--muted); }
+  .opus-dice { display: grid; gap: 10px; margin: 14px 0 0; }
+  .opus-dice.n2, .opus-dice.n3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .opus-die {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    width: 100%; padding: 16px 12px; cursor: pointer; font: inherit; color: inherit;
+    background: var(--surface); border: 1px solid var(--line); touch-action: manipulation;
+  }
+  button.opus-die:active { border-color: var(--accent); }
+  .opus-die .label { margin: 0; }
+  .opus-holder { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 2.2rem; line-height: .9; margin: 0; overflow-wrap: anywhere; }
+  .opus-face { min-height: 100px; display: grid; place-items: center; }
+  .opus-note { margin: 0; min-height: 1.4em; color: var(--muted); font-size: .95rem; }
+  .opus-roll { margin: 4px 0 0; pointer-events: none; }
+  .opus-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .opus-pick .btn { margin: 0; padding: 12px 6px; overflow-wrap: anywhere; }
+  .opus-drop { font-size: 1.4rem; padding: 22px; margin-top: 16px; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#opus">← Rules</a>
+  <span class="game">Opus</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="opus.js"></script>
+</body>
+</html>

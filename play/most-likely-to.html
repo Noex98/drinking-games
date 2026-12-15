@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Most Likely To · Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* game-specific styles only */
+  .ml-top { margin-top: 0; }
+  .ml-meta { margin-top: 22px; }
+  .ml-lead { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.4rem; line-height: 1.05; color: var(--muted); margin: 6px 0 0; overflow-wrap: anywhere; }
+  .prompt { overflow-wrap: anywhere; }
+  .prompt.ml-small { font-size: clamp(1.6rem, 6.5vw, 2.2rem); margin-bottom: 18px; }
+  .ml-status { margin: 12px 0 0; font: .8rem var(--mono); }
+  .turnbar { margin-bottom: 14px; }
+
+  /* point on three */
+  .ml-rows { display: grid; gap: 8px; }
+  .ml-row { display: flex; gap: 8px; }
+  .ml-name {
+    flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 58px; padding: 10px 14px; cursor: pointer; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); font: 600 1.05rem var(--body);
+  }
+  .ml-name span { overflow-wrap: anywhere; }
+  .ml-name.on { border-color: var(--accent); }
+  .ml-name:disabled { cursor: not-allowed; }
+  .ml-count { font-family: var(--display); font-weight: 900; font-size: 1.9rem; line-height: 1; color: var(--muted); }
+  .ml-name.on .ml-count { color: var(--accent); }
+  .ml-minus { flex: none; width: 58px; cursor: pointer; background: transparent; border: 1px solid var(--line); font: 600 1.4rem var(--mono); }
+  .ml-minus:disabled { opacity: .3; cursor: not-allowed; }
+
+  /* secret vote */
+  .ml-votes { display: grid; gap: 8px; }
+  .ml-vote { min-height: 58px; padding: 10px 14px; cursor: pointer; text-align: left; background: var(--surface); border: 1px solid var(--line); font: 600 1.1rem var(--body); overflow-wrap: anywhere; }
+  .ml-vote small { color: var(--muted); font-weight: 400; }
+  .ml-vote.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .ml-vote.on small { color: var(--bg); }
+
+  /* reveal */
+  .ml-winner { color: var(--accent); overflow-wrap: anywhere; margin-top: 14px; }
+  .ml-tallies td { vertical-align: middle; }
+  .ml-tallies tr:first-child td { color: var(--text); }
+  .ml-tallies tr.top td:first-child { color: var(--accent); }
+  .ml-tallies .n { display: inline-block; min-width: 2ch; margin-left: 10px; color: var(--text); }
+  .tally { display: inline-flex; flex-wrap: wrap; gap: 8px; vertical-align: middle; }
+  .tm { position: relative; display: inline-flex; gap: 4px; }
+  .tm i { display: block; width: 3px; height: 20px; background: var(--accent); }
+  .tm.five::after { content: ""; position: absolute; left: -4px; right: -4px; top: 9px; height: 3px; background: var(--accent); transform: rotate(-28deg); }
+
+  /* end screen titles */
+  .ml-titles { list-style: none; margin: 0; padding: 0; }
+  .ml-titles li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ml-titles b { color: var(--accent); }
+  .ml-titles small { color: var(--muted); font-family: var(--mono); font-size: .75rem; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html#most-likely-to">← Rules</a>
+  <span class="game">Most Likely To</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="prompts.js"></script>
+<script src="most-likely-to.js"></script>
+</body>
+</html>
