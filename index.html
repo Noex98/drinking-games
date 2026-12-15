@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drinking Games</title>
+<title>AJ Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23ff4fb8%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial Black,Arial,sans-serif%22 font-weight=%22900%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%230b0a0d%22%3EAJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.8">
-<link rel="stylesheet" href="themes/themes.css?v=6">
+<link rel="stylesheet" href="themes/themes.css?v=8">
 <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
 </head>
 <body>
 
 <header class="mast">
   <a href="#players" class="crew" aria-label="Players"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.2 13.7c.4-.1.9-.2 1.3-.2 2.8 0 4.5 2.3 4.5 5.4"/></svg><span id="crew-n">0</span></a>
-  <h1 class="v-games">Games</h1>
+  <h1 class="v-games">AJ Games</h1>
   <h1 class="v-favs">Favourites</h1>
   <h1 class="v-mine">My games</h1>
 </header>
@@ -419,30 +420,32 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const playersText = g => g.max ? (g.max === g.min ? `${g.min} players` : `${g.min}–${g.max} players`) : `${g.min}+ players`;
 
 
-// ---------- icons: one line drawing per game, category icon for your own games ----------
-const DOT = (x, y) => `<circle cx="${x}" cy="${y}" r="1.1" class="f"/>`;
+// ---------- icons: one duotone drawing per game, category icon for your own games ----------
+// class "d" = soft tinted fill + outline, "f" = solid fill, "o" = opaque tile colour (hides what's behind)
+const DOT = (x, y, r = 1.15) => `<circle cx="${x}" cy="${y}" r="${r}" class="f"/>`;
+const CUP = (y = 8) => `<path class="d" d="M6 ${y}h12l-1.55 ${19.5 - y}a1.6 1.6 0 0 1-1.6 1.4H9.15a1.6 1.6 0 0 1-1.6-1.4z"/>`;
 const ICONS = {
-  'ride-the-bus': '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M12 3v8M7 15h1M16 15h1"/><circle cx="8" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>',
-  'kings-cup': '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 16h14"/>',
-  'liars-dice': '<rect x="2.5" y="9" width="10" height="10" rx="2"/>' + DOT(5.5, 12) + DOT(9.5, 16) + '<rect x="11.5" y="4" width="10" height="10" rx="2"/>' + DOT(14.5, 7) + DOT(16.5, 9) + DOT(18.5, 11),
-  'mia': '<path d="M5 4h14l-2.2 15H7.2z"/><path d="M4 4h16"/><rect x="9" y="14" width="6" height="6" rx="1.2"/>' + DOT(12, 17),
-  'beer-pong': '<path d="M5 10h14l-1.6 10H6.6z"/><path d="M5.6 13.5h12.8"/><circle cx="16.5" cy="4.5" r="2.2"/>',
-  'never-have-i-ever': '<path d="M8 13V6.5a1.5 1.5 0 013 0V11M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7.5c0 4-2.6 7-6.2 7-2.6 0-4.4-1.3-5.8-3.6L3.4 13a1.6 1.6 0 012.7-1.7L8 14"/>',
-  'flip-cup': '<path d="M3.5 15.5l9-9 5 5-9 9z" transform="rotate(0)"/><path d="M12.5 6.5l5 5M4 21h16"/><path d="M19 4l2-2M20.5 7.5h2"/>',
-  'rage-cage': '<circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="12" cy="15" r="3.5"/><circle cx="12" cy="15" r="1.2"/><path d="M4 21h16"/>',
-  'quarters': '<ellipse cx="12" cy="16" rx="8" ry="3.5"/><path d="M4 16v-2c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5v2"/><path d="M12 3v4M10 5l2 2 2-2"/>',
-  'pyramid': '<rect x="9.5" y="2.5" width="5" height="6" rx=".8"/><rect x="6.5" y="9.5" width="5" height="6" rx=".8"/><rect x="12.5" y="9.5" width="5" height="6" rx=".8"/><rect x="3.5" y="16.5" width="5" height="6" rx=".8"/><rect x="9.5" y="16.5" width="5" height="6" rx=".8"/><rect x="15.5" y="16.5" width="5" height="6" rx=".8"/>',
-  'higher-or-lower': '<rect x="6" y="3" width="12" height="18" rx="1.6"/><path d="M12 7v4M10 9l2-2 2 2M12 13v4M10 15l2 2 2-2"/>',
-  'screw-the-dealer': '<rect x="5" y="3" width="14" height="18" rx="1.6"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.8-2.5 2-2.5 3.8"/>' + DOT(12, 17),
-  'most-likely-to': '<circle cx="17" cy="7" r="3"/><path d="M12.5 20c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5.5"/><path d="M2.5 13h8M7.5 10l3 3-3 3"/>',
-  'paranoia': '<path d="M4 5h16v11H11l-4 3.5V16H4z"/>' + DOT(8.5, 10.5) + DOT(12, 10.5) + DOT(15.5, 10.5),
-  'thunderstruck': '<path d="M13.5 2L5 13.5h6L9.5 22 19 10h-6.5z"/>',
-  'opus': '<path d="M3 20v-2M6.5 20v-3M10 20v-5M13.5 20v-7M17 20v-10M20.5 20V4"/>',
-  cards: '<rect x="5" y="3" width="14" height="18" rx="1.6"/><path d="M12 8.5l3 3.5-3 3.5-3-3.5z"/>',
-  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/>' + DOT(8.5, 8.5) + DOT(12, 12) + DOT(15.5, 15.5),
-  cups: '<path d="M5 6h14l-1.8 14H6.8z"/><path d="M5.6 10h12.8"/>',
-  music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
-  nothing: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M10.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6"/>',
+  'ride-the-bus': '<rect class="d" x="4.5" y="2.8" width="15" height="15.4" rx="3.2"/><rect x="7" y="5.6" width="10" height="5" rx="1.3"/><path d="M7.4 18.2v2.6M16.6 18.2v2.6M3 7.5v3M21 7.5v3"/>' + DOT(8.4, 14.4) + DOT(15.6, 14.4),
+  'kings-cup': '<path class="d" d="M4 8.2l4.4 3.6L12 5.2l3.6 6.6L20 8.2l-1.7 9.6H5.7z"/><path d="M6 21h12"/>' + DOT(4, 7.4, 1.3) + DOT(12, 4, 1.3) + DOT(20, 7.4, 1.3),
+  'liars-dice': '<g transform="rotate(14 15.2 8.8)"><rect class="d" x="10" y="3.6" width="10.4" height="10.4" rx="2.6"/>' + DOT(13, 6.6) + DOT(17.4, 11) + '</g><rect class="o" x="3" y="9.8" width="11" height="11" rx="2.8"/><rect class="d" x="3" y="9.8" width="11" height="11" rx="2.8"/>' + DOT(6, 12.8) + DOT(8.5, 15.3) + DOT(11, 17.8),
+  'mia': '<path class="d" d="M5.5 3.5h13l-1.7 15.2a1.6 1.6 0 0 1-1.6 1.4H8.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M4.5 3.5h15"/><rect class="o" x="8.8" y="9" width="6.4" height="6.4" rx="1.6"/><rect x="8.8" y="9" width="6.4" height="6.4" rx="1.6"/>' + DOT(12, 12.2),
+  'beer-pong': CUP(10) + '<path d="M6.5 13.4h11"/><path d="M4.5 8.5C6 5 9.5 3 13.5 3.6" stroke-dasharray="1.4 2.2"/>' + DOT(17, 4.6, 2.1),
+  'never-have-i-ever': '<path class="d" d="M8 14V6.5a1.5 1.5 0 0 1 3 0V4.5a1.5 1.5 0 0 1 3 0V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.6 7-6.2 7-2.6 0-4.4-1.3-5.8-3.6L3.4 13a1.6 1.6 0 0 1 2.7-1.7z"/><path d="M11 6.5V11M14 6v5"/>',
+  'flip-cup': '<g transform="rotate(-38 12 14)">' + CUP(8) + '<path d="M6.5 11.4h11"/></g><path d="M3 21.2h18"/><path d="M17.6 3.2a6.5 6.5 0 0 1 3 4.6" stroke-dasharray="1.4 2.2"/>',
+  'rage-cage': '<circle class="d" cx="7.6" cy="8.4" r="3.9"/><circle class="d" cx="16.4" cy="8.4" r="3.9"/><circle class="d" cx="12" cy="16.2" r="3.9"/><circle cx="7.6" cy="8.4" r="1.8"/><circle cx="16.4" cy="8.4" r="1.8"/>' + DOT(12, 16.2, 1.8),
+  'quarters': CUP(11) + '<ellipse class="d" cx="12" cy="4.6" rx="3.4" ry="1.6"/><path d="M12 7.4v1.4"/>',
+  'pyramid': '<rect class="d" x="9.6" y="2.4" width="4.8" height="6" rx="1"/><rect class="d" x="6.6" y="9.4" width="4.8" height="6" rx="1"/><rect class="d" x="12.6" y="9.4" width="4.8" height="6" rx="1"/><rect class="d" x="3.6" y="16.4" width="4.8" height="6" rx="1"/><rect class="d" x="9.6" y="16.4" width="4.8" height="6" rx="1"/><rect class="d" x="15.6" y="16.4" width="4.8" height="6" rx="1"/>',
+  'higher-or-lower': '<rect class="d" x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path d="M12 6.4v4.2M9.8 8.6 12 6.4l2.2 2.2M12 13.4v4.2M9.8 15.4l2.2 2.2 2.2-2.2"/>',
+  'screw-the-dealer': '<rect class="d" x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path d="M9.6 9.6a2.4 2.4 0 1 1 4.8 0c0 1.8-2.4 2-2.4 3.8"/>' + DOT(12, 16.8),
+  'most-likely-to': '<circle class="d" cx="16.5" cy="7.2" r="3.3"/><path class="d" d="M11 20.5c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6z"/><path d="M2.5 12.2h6M6 9.4l2.8 2.8L6 15"/>',
+  'paranoia': '<path class="d" d="M5.6 4h12.8A2.6 2.6 0 0 1 21 6.6v7.8a2.6 2.6 0 0 1-2.6 2.6H11l-4.4 3.6V17h-1a2.6 2.6 0 0 1-2.6-2.6V6.6A2.6 2.6 0 0 1 5.6 4z"/>' + DOT(8.5, 10.5) + DOT(12, 10.5) + DOT(15.5, 10.5),
+  'thunderstruck': '<path class="d" d="M13.6 2.2 5 13.4h6.2L9.6 21.8 19 10.4h-6.4z"/>',
+  'opus': '<rect class="d" x="3" y="13.5" width="3.4" height="7.5" rx="1.2"/><rect class="d" x="7.9" y="9.5" width="3.4" height="11.5" rx="1.2"/><rect class="d" x="12.8" y="5.5" width="3.4" height="15.5" rx="1.2"/><rect class="d" x="17.7" y="11" width="3.4" height="10" rx="1.2"/>',
+  cards: '<rect class="d" x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path class="f" d="M12 7.6l3.2 4.4-3.2 4.4-3.2-4.4z"/>',
+  dice: '<rect class="d" x="3.5" y="3.5" width="17" height="17" rx="3.8"/>' + DOT(8.2, 8.2, 1.4) + DOT(12, 12, 1.4) + DOT(15.8, 15.8, 1.4),
+  cups: CUP(5) + '<path d="M6.4 9h11.2"/>',
+  music: '<path class="d" d="M9 17.5V5.2l11-2v12.3"/><circle class="d" cx="6.5" cy="17.8" r="2.6"/><circle class="d" cx="17.5" cy="15.6" r="2.6"/><path d="M9 9.2l11-2"/>',
+  nothing: '<circle class="d" cx="8" cy="7.8" r="3"/><circle class="d" cx="16" cy="7.8" r="3"/><path class="d" d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6zM10.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6z"/>',
 };
 function addIcon(li) {
   const a = li.querySelector('a');

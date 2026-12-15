@@ -1,4 +1,4 @@
-# Drinking games (prototype)
+# AJ Games (prototype)
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies.
 

@@ -374,3 +374,13 @@ html #pc::-webkit-slider-runnable-track { border-radius: 4px; }
 html .tabbar a { border-radius: 0 0 10px 10px; }
 html table.cmp { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 html .detail .close { border-radius: 0; }
+
+/* AJ Games icons (Dec 2026): duotone drawing on a soft tile in the category colour. No glow. */
+html.t-neonlite .toc .ic { --tile: color-mix(in srgb, var(--c) 13%, #131217); background: var(--tile) !important; border: 1px solid color-mix(in srgb, var(--c) 24%, transparent) !important; border-radius: 14px; transition: background .2s, border-color .2s; }
+html.t-neonlite .toc a:hover .ic { --tile: color-mix(in srgb, var(--c) 20%, #131217); border-color: color-mix(in srgb, var(--c) 45%, transparent) !important; }
+html.t-neonlite .toc .ic svg, html.t-neonlite .toc a:hover .ic svg { stroke: var(--c) !important; stroke-width: 1.6; }
+html.t-neonlite .toc .ic svg .d { fill: var(--c); fill-opacity: .3; }
+html.t-neonlite .toc .ic svg .o { fill: var(--tile); stroke: none; }
+html.t-neonlite .toc .ic svg .f, html.t-neonlite .toc a:hover .ic svg .f { fill: var(--c) !important; stroke: none; }
+html.t-neonlite .toc .ic svg { width: 36px; height: 36px; }
+@media (max-width: 560px) { html.t-neonlite .toc .ic svg { width: 31px; height: 31px; } }

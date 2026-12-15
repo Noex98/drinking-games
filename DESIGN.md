@@ -36,3 +36,7 @@ The paper "bodega rulebook" look was rejected. The team picked dark nightlife in
 - One action accent: pink `#ff4fb8` (headline dot, Play buttons, active tab, rule numbers).
 - Rows are neutral; the category colour appears on the border only on hover.
 - Theme lives in `themes/themes.css` (`t-neonlite`) and is the default; the other explorations are in `themes/index.html`.
+
+## Name and icons (Dec 2026)
+- The app is called **AJ Games** (page titles, heading, pink "AJ" tab icon).
+- Game icons are duotone drawings (soft tinted fill + outline) on a rounded tile tinted in the category colour. Still no glow or gradients. Drawings live in `ICONS` in `index.html`; tile styles at the end of `themes/themes.css`.
