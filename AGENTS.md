@@ -24,6 +24,25 @@ Everything committed here is visible to anyone on the internet, including the fu
 
 **Before every commit:** check `git diff --staged` for any of the above. If something sensitive was already pushed, tell the repo owner straight away: the secret must be revoked or changed, because rewriting history is not enough once it's public.
 
+## How we use git
+
+- **No branches, no pull requests.** Everyone works on `main` and pushes straight to it.
+- **Get the latest first:** pull before starting work and again right before pushing, so you don't overwrite the other person's changes.
+- Commit small, finished pieces with a plain-English message saying what changed ("Add Kings Cup card list"), and push when it works.
+- If a pull brings in a conflict, the agent sorts it out and keeps both people's work, then explains in one sentence what happened. Never force-push, and never throw away someone else's changes.
+
+## Talking to the people working here (for AI agents)
+
+The people using this repo are mostly **not developers**. Unless the user says they are a developer:
+
+- **Explain git in plain words**, step by step, as what it means for them: "I'm saving your changes", "I'm getting Attila's latest changes", "I'm putting it live: it'll be on the site in about a minute".
+- Do the git work for them rather than handing them commands to run. If they must do something themselves, give one simple step at a time.
+- **Leave out technical detail**: no commit hashes, branch names, diffs, terminal output or jargon (rebase, merge, HEAD, origin…). Say what happened and what it means for them.
+- After pushing, say it's live and give the link: https://noex98.github.io/drinking-games/
+- If something goes wrong, say what it means in plain words and what you're doing about it.
+
+If the user says they are a developer, normal technical detail is fine.
+
 ## Working here
 
 - `main` is live: every push is published to GitHub Pages within about a minute. Make sure pages load and games run before pushing.
