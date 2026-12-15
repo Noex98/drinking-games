@@ -27,6 +27,7 @@ Everything committed here is visible to anyone on the internet, including the fu
 ## How we use git
 
 - **No branches, no pull requests.** Everyone works on `main` and pushes straight to it.
+- **AI agents: push every change straight to `main` without asking.** When you've made a change and checked it works, commit and push it right away. Don't ask for permission to commit or push. This standing permission covers this repo only, and the "never commit" rules above still apply.
 - **Get the latest first:** pull before starting work and again right before pushing, so you don't overwrite the other person's changes.
 - Commit small, finished pieces with a plain-English message saying what changed ("Add Kings Cup card list"), and push when it works.
 - If a pull brings in a conflict, the agent sorts it out and keeps both people's work, then explains in one sentence what happened. Never force-push, and never throw away someone else's changes.
