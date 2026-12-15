@@ -1,2 +1,10 @@
 .DS_Store
 *.log
+
+# never commit secrets or local config
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.claude/settings.local.json
