@@ -12,7 +12,7 @@
     options: [
       { id: 'mode', label: 'Mode', type: 'choice', default: 'f10',
         choices: [['f10', '10 fingers'], ['f5', '5 fingers'], ['sips', 'Sips']] },
-      ...HR_DECKS.options(),
+      ...HR_DECKS.options('nhie'),
       { id: 'story', label: 'Story time', type: 'toggle', default: false },
     ],
     onStart: start,

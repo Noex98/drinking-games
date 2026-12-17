@@ -440,3 +440,17 @@ html.t-neonlite .toc .ic svg { width: 36px; height: 36px; }
 .pick-name { font: 900 1.5rem/1 var(--display); text-transform: uppercase; }
 .pick-play { flex: none; min-height: 72px; padding: 0 18px; display: grid; place-items: center; border-radius: 14px; background: #ff4fb8; color: #0b0a0d; text-decoration: none; font: 600 .8rem var(--mono, monospace); text-transform: uppercase; }
 .pick-none { color: #a6a1b0; }
+
+/* House rules box on each rules page */
+.house { margin: 34px 0 10px; padding: 18px; border: 1px dashed #3a3542; border-radius: 16px; }
+.house.has { border-style: solid; border-color: color-mix(in srgb, var(--c, #ff4fb8) 45%, transparent); }
+.house h3 { margin-top: 0 !important; }
+.house-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.house-list li { display: flex; align-items: center; gap: 8px; padding: 10px 6px 10px 14px; border-radius: 10px; background: #131217; }
+.house-list li::before { content: "★"; color: var(--c, #ff4fb8); }
+.house-x { margin-left: auto; width: 32px; height: 32px; border: 0; background: none; color: #a6a1b0; font-size: 1.3rem; cursor: pointer; }
+.house-add { display: flex; gap: 8px; }
+.house-add input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid #27242d; background: #0b0a0d; color: #f1eee8; font: inherit; outline: none; }
+.house-add input:focus { border-color: var(--c, #ff4fb8); }
+.house-add button { height: 46px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--c, #ff4fb8); color: #0b0a0d; font: 600 .8rem 'IBM Plex Mono', monospace; text-transform: uppercase; cursor: pointer; }
+.house-note { margin: 10px 0 0; color: #a6a1b0; font-size: .82rem; }

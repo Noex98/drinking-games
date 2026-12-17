@@ -100,6 +100,35 @@
   paintUndo();
   document.addEventListener('DOMContentLoaded', () => { const r = document.querySelector('.bar [data-restart]'); if (r && !undoBtn.isConnected) r.before(undoBtn); });
 
+  /* ---------- your own card packs (made on play/packs.html, saved in localStorage 'aj.packs') ----------
+   * A pack: { id, name, on, cards: [{ type, text }] }. Types: dare, group, nhie, mlt, truth. */
+  HR.PACK_TYPES = [
+    ['dare', 'Dare', 'Party mode. Write {a} for the player, {b} for someone else.'],
+    ['group', 'Everyone', 'Party mode: a card for the whole group.'],
+    ['nhie', 'Never have I ever…', 'Just the end: "been on TV".'],
+    ['mlt', 'Most likely to…', 'Just the end: "miss their flight".'],
+    ['truth', 'Truth', 'Truth or Drink: a question for one player.'],
+  ];
+  HR.packs = () => { try { const p = JSON.parse(localStorage.getItem('aj.packs')); return Array.isArray(p) ? p : []; } catch { return []; } };
+  HR.savePacks = packs => { try { localStorage.setItem('aj.packs', JSON.stringify(packs)); } catch {} };
+  HR.packCards = types => {
+    const want = [].concat(types);
+    const out = [];
+    for (const p of HR.packs()) if (p.on !== false) for (const c of p.cards || []) if (want.includes(c.type) && (c.text || '').trim()) out.push(c.type === 'dare' && !/\{[abc]\}/.test(c.text) ? '{a}: ' + c.text.trim() : c.text.trim());
+    return out;
+  };
+
+  /* ---------- house rules (written on the game's rules page, saved in localStorage 'aj.house') ---------- */
+  HR.houseRules = id => { try { const all = JSON.parse(localStorage.getItem('aj.house')) || {}; return Array.isArray(all[id]) ? all[id] : []; } catch { return []; } };
+  function houseBox() {
+    const id = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    const rules = HR.houseRules(id);
+    if (!rules.length) return null;
+    return HR.el('div', { class: 'house-box' },
+      HR.el('h3', { class: 'label' }, 'Your house rules'),
+      HR.el('ul', null, rules.map(r => HR.el('li', null, r))));
+  }
+
   /* ---------- hold to reveal ----------
    * HR.holdReveal(() => secretNode, coverNode): shows the cover; while a finger (or space bar) is held down,
    * shows the secret. Lifting the finger hides it again, so people glancing over see nothing. */
@@ -307,6 +336,7 @@
         editing && n < LIMIT ? HR.btn('+ Add player', () => { names.push(''); saveNames(names); draw(); setTimeout(() => { const ins = document.querySelectorAll('.players input'); ins[ins.length - 1]?.focus(); }, 0); }, 'ghost') : null,
         optionEls.length ? [HR.el('h3', { class: 'label' }, 'Options'), HR.el('div', { class: 'opts' }, optionEls)] : null,
         settings,
+        houseBox(),
         HR.el('p', { class: 'err', id: 'setup-err' }),
         fix ? HR.el('p', { class: 'count-warn', role: 'status' }, fix) : null,
         startBtn,
@@ -357,10 +387,88 @@
       HR.title(title, sub),
       rows && rows.length ? HR.el('table', { class: 'scores' }, HR.el('tbody', null,
         rows.map(([a, b]) => HR.el('tr', null, HR.el('td', null, a), HR.el('td', null, b))))) : null,
+      HR.el('button', { type: 'button', class: 'share-res', onclick: () => HR.shareResults({ title, sub, rows }) }, '↗ Share results'),
       HR.el('div', { class: 'btn-row' },
         HR.btn('Play again', HR.replay),
         HR.btn('New players', () => HR.setup(HR._lastSetup), 'ghost')),
     );
+  };
+
+  /* ---------- results picture for group chats and stories ----------
+   * Draws a 1080x1350 PNG of the end screen, then opens the phone's share sheet (or downloads it). */
+  HR.resultsImage = async function ({ title, sub, rows }) {
+    const W = 1080, H = 1350, PAD = 90;
+    const word = t => (window.AJ && AJ.penalty && AJ.penalty() === 'points' && AJ.word) ? AJ.word(String(t)) : String(t);
+    const DISP = '"Big Shoulders Display", Impact, sans-serif', BODY = 'Archivo, system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace';
+    try { await Promise.all([document.fonts.load(`900 100px ${DISP}`), document.fonts.load(`600 40px ${BODY}`), document.fonts.load(`600 30px ${MONO}`)]); } catch {}
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#0b0a0d'; g.fillRect(0, 0, W, H);
+    const glow = g.createRadialGradient(W, 0, 0, W, 0, 900); glow.addColorStop(0, 'rgba(255,79,184,.35)'); glow.addColorStop(1, 'rgba(255,79,184,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    // logo tile + name
+    const tile = (x, y, s) => { g.fillStyle = '#ff4fb8'; g.beginPath(); g.roundRect(x, y, s, s, s * .25); g.fill(); g.fillStyle = '#0b0a0d'; g.font = `900 ${s * .5}px ${DISP}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AJ', x + s / 2, y + s / 2 + 3); };
+    tile(PAD, PAD, 96);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#f1eee8'; g.font = `900 54px ${DISP}`; g.fillText('AJ GAMES', PAD + 124, PAD + 66);
+    // game name
+    const game = (HR._lastSetup && HR._lastSetup.game) || '';
+    g.fillStyle = '#ff4fb8'; g.font = `600 34px ${MONO}`; g.fillText(game.toUpperCase() + ' · GAME OVER', PAD, PAD + 220);
+    // title, wrapped
+    const wrap = (text, font, maxW, lh, y, color, maxLines = 3) => {
+      g.font = font; g.fillStyle = color;
+      const words = text.split(/\s+/); let line = '', lines = [];
+      for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+      if (line) lines.push(line);
+      lines = lines.slice(0, maxLines);
+      lines.forEach((l, i) => g.fillText(l, PAD, y + i * lh));
+      return y + lines.length * lh;
+    };
+    let y = wrap(word(title).toUpperCase(), `900 136px ${DISP}`, W - PAD * 2, 124, PAD + 360, '#f1eee8', 2);
+    if (sub) y = wrap(word(sub), `600 40px ${BODY}`, W - PAD * 2, 52, y + 10, '#a6a1b0', 2);
+    // score rows
+    y += 50;
+    const list = (rows || []).slice(0, 6);
+    list.forEach(([a, b], i) => {
+      const rowY = y + i * 112;
+      if (rowY > H - 230) return;
+      g.fillStyle = i === 0 ? 'rgba(255,79,184,.14)' : '#131217';
+      g.beginPath(); g.roundRect(PAD, rowY, W - PAD * 2, 96, 22); g.fill();
+      const col = HR.colorOf(String(a)) || '#a6a1b0';
+      g.fillStyle = col; g.beginPath(); g.arc(PAD + 52, rowY + 48, 26, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#0b0a0d'; g.font = `900 30px ${DISP}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(a).trim().charAt(0).toUpperCase(), PAD + 52, rowY + 50);
+      g.textAlign = 'left'; g.fillStyle = '#f1eee8'; g.font = `600 40px ${BODY}`;
+      let name = String(a); while (g.measureText(name).width > 430 && name.length > 3) name = name.slice(0, -2) + '…';
+      g.fillText(name, PAD + 100, rowY + 50);
+      g.textAlign = 'right'; g.fillStyle = '#a6a1b0'; g.font = `600 30px ${MONO}`;
+      let val = word(b); while (g.measureText(val).width > 380 && val.length > 3) val = val.slice(0, -2) + '…';
+      g.fillText(val, W - PAD - 30, rowY + 50);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    });
+    // footer
+    g.fillStyle = '#27242d'; g.fillRect(PAD, H - 150, W - PAD * 2, 2);
+    g.fillStyle = '#a6a1b0'; g.font = `600 30px ${MONO}`; g.fillText(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }), PAD, H - 90);
+    g.textAlign = 'right'; g.fillStyle = '#f1eee8'; g.fillText('noex98.github.io/drinking-games', W - PAD, H - 90);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  };
+
+  HR.shareResults = async function (res) {
+    const btn = document.querySelector('.share-res');
+    if (btn) { btn.disabled = true; btn.textContent = 'Making picture…'; }
+    try {
+      const blob = await HR.resultsImage(res);
+      const file = new File([blob], 'aj-games-results.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'AJ Games results' }); } catch {}
+      } else {
+        const a = HR.el('a', { href: URL.createObjectURL(blob), download: 'aj-games-results.png' });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '↗ Share results'; }
+    }
   };
 
   /* ---------- small pieces ---------- */

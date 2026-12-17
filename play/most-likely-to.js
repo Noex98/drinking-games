@@ -14,7 +14,7 @@
         choices: [['point', 'Point'], ['secret', 'Secret']] },
       { id: 'drink', label: 'Drinks', type: 'choice', default: 'per',
         choices: [['per', 'Sip per vote'], ['most', 'Top drinks']] },
-      ...HR_DECKS.options(),
+      ...HR_DECKS.options('mlt'),
     ],
     onStart: start,
   });

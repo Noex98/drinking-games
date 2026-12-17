@@ -59,3 +59,10 @@ The paper "bodega rulebook" look was rejected. The team picked dark nightlife in
 - **Undo:** every game calls `HR.track(() => S)`; `HR.render` keeps state copies; Undo in the top bar.
 - **Hold to peek:** secret dice in Liar's Dice and Mia (`HR.holdReveal`).
 - **Screen stays on** during games (Wake Lock).
+
+## More features (Dec 2026)
+- **New phone games:** Truth or Drink, Paranoia (secret question + coin flip), Screw the Dealer (tracks played cards), Beer Pong referee (tap the hit cup, streaks, re-racks). Questions live in `play/more-prompts.js`.
+- **Party tools** (`AJ.tools` in app.js): "Who drinks?" wheel (players or fate), countdown timer, coin flip. Button in every game's top bar and next to Players on the main page.
+- **My cards** (`play/packs.html`): write cards (dare, everyone, never have I ever, most likely to, truth), switch packs on or off, share a pack as a link. The pack sits in the link's `#` part, so it never reaches a server. Games show a "My cards" toggle when you have cards for them (`HR.packCards`).
+- **Share results:** end screens draw a 1080x1350 picture and open the share sheet (`HR.resultsImage`).
+- **House rules:** each rules page has "Your house rules" (saved in `aj.house`); the game's setup screen repeats them.

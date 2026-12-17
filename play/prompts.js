@@ -275,24 +275,31 @@ window.HR_PROMPTS = {
 /* Deck helpers shared by both games. */
 window.HR_DECKS = {
   // Setup toggles, one per deck. Mild is on by default.
-  options() {
-    return window.HR_PROMPTS.decks.map(d => ({
+  // game: which of your own card types count ('nhie', 'mlt', 'truth', or a list for Party mode).
+  // Adds a "My cards" toggle when you have made cards of that type (see play/packs.html).
+  options(game) {
+    const list = window.HR_PROMPTS.decks.map(d => ({
       id: 'deck_' + d.id, type: 'toggle', default: d.id === 'mild',
       label: `${d.label} deck`,
     }));
+    const mine = game && window.HR.packCards ? window.HR.packCards(game).length : 0;
+    if (mine) list.push({ id: 'deck_mine', type: 'toggle', default: true, label: `My cards (${mine})` });
+    return list;
   },
   // Deck ids switched on in the setup options.
   chosen(opts) {
-    return window.HR_PROMPTS.decks.filter(d => opts['deck_' + d.id]).map(d => d.id);
+    const ids = window.HR_PROMPTS.decks.filter(d => opts['deck_' + d.id]).map(d => d.id);
+    if (opts.deck_mine) ids.push('mine');
+    return ids;
   },
   // Shuffled draw pile of { text, deck } from the chosen decks of one game ('nhie' | 'mlt').
   pile(game, deckIds) {
     const cards = [];
-    for (const id of deckIds) for (const text of window.HR_PROMPTS[game][id]) cards.push({ text, deck: id });
+    for (const id of deckIds) for (const text of (id === 'mine' ? window.HR.packCards(game) : window.HR_PROMPTS[game][id])) cards.push({ text, deck: id });
     return window.HR.shuffle(cards);
   },
   label(deckId) {
-    return window.HR_PROMPTS.decks.find(d => d.id === deckId).label;
+    return deckId === 'mine' ? 'My cards' : window.HR_PROMPTS.decks.find(d => d.id === deckId).label;
   },
   // HR.setup has no validation hook: onStart runs while the setup screen is still showing,
   // so we can print an error there and refuse to start.

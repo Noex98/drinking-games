@@ -31,7 +31,7 @@
     options: [
       { id: 'length', label: 'Length', type: 'choice', default: 60,
         choices: [[30, 'Short'], [60, 'Standard'], [100, 'Long']] },
-      ...HR_DECKS.options(),
+      ...HR_DECKS.options(['dare', 'group', 'nhie', 'mlt']),
     ],
     onStart: start,
   });
@@ -39,13 +39,19 @@
   /* ---------- building the pile ---------- */
 
   function pools(decks) {
-    const take = src => HR.shuffle(decks.flatMap(d => src[d] || []));
+    // 'mine' = your own cards. If a type ends up empty (say only "My cards" is on), use the Mild deck for it.
+    const take = (src, type) => {
+      let cards = decks.flatMap(d => d === 'mine' ? HR.packCards(type) : (src[d] || []));
+      if (!cards.length) cards = src.mild.slice();
+      return HR.shuffle(cards);
+    };
+    const prompts = type => { const p = HR_DECKS.pile(type, decks); return (p.length ? p : HR_DECKS.pile(type, ['mild'])).map(c => c.text); };
     return {
-      dare: take(C.dares),
-      group: take(C.group),
-      virus: take(C.viruses),
-      nhie: HR_DECKS.pile('nhie', decks).map(c => c.text),
-      mlt: HR_DECKS.pile('mlt', decks).map(c => c.text),
+      dare: take(C.dares, 'dare'),
+      group: take(C.group, 'group'),
+      virus: take(C.viruses, 'virus'),
+      nhie: prompts('nhie'),
+      mlt: prompts('mlt'),
       minigame: HR.shuffle(C.minigames),
       duel: HR.shuffle(C.duels),
     };

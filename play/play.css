@@ -301,3 +301,87 @@ h1, h2 { text-shadow: none; }
 .hold-hint { margin: 8px 0 0; font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .hold.on .hold-hint { color: var(--accent); }
 .hold.on .hold-hint::after { content: " · let go to hide"; }
+
+/* ===== Shared bits for Truth or Drink, Paranoia, Screw the Dealer, Beer Pong ===== */
+.linkish { align-self: center; margin: 14px auto 0; background: none; border: 0; padding: 8px; font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.tod-card { --pc: var(--accent); min-height: 38vh; display: flex; flex-direction: column; justify-content: center; padding: 26px 22px; border-radius: 18px;
+  background: color-mix(in srgb, var(--pc) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
+.tod-card.muted-card { --pc: #a6a1b0; }
+.tod-who { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--pc); }
+.tod-q { margin: 0; font: 600 clamp(1.4rem, 6vw, 1.9rem)/1.25 var(--body); overflow-wrap: anywhere; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+#app .pick-grid .pick-p { --pc: var(--accent); display: flex; align-items: center; justify-content: flex-start; gap: 10px; text-align: left; overflow-wrap: anywhere; text-transform: none; font: 600 1rem var(--body); }
+#app .pick-grid .pick-p:hover { border-color: var(--pc); }
+.para-named { text-align: center; padding: 20px 0; }
+.coin-stage { min-height: 50vh; display: grid; place-items: center; perspective: 800px; }
+.coin { position: relative; width: 150px; height: 150px; transform-style: preserve-3d; }
+.coin span { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font: 900 4rem var(--display); backface-visibility: hidden; background: #ffe14d; color: #0b0a0d; border: 6px solid #e0c12f; }
+.coin .coin-t { transform: rotateY(180deg); background: #e8e3d6; border-color: #c9c3b4; }
+.coin.spin.heads { animation: coin-h 1s cubic-bezier(.3,.6,.3,1) forwards; }
+.coin.spin.tails { animation: coin-t 1s cubic-bezier(.3,.6,.3,1) forwards; }
+@keyframes coin-h { from { transform: rotateY(0) translateY(0); } 50% { transform: rotateY(900deg) translateY(-60px); } to { transform: rotateY(1800deg); } }
+@keyframes coin-t { from { transform: rotateY(0) translateY(0); } 50% { transform: rotateY(990deg) translateY(-60px); } to { transform: rotateY(1980deg); } }
+/* Screw the Dealer */
+.std-seen { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; margin-bottom: 14px; }
+.std-r { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 8px; background: var(--surface); font: 600 .78rem var(--mono); }
+.std-r.gone { opacity: .35; }
+.std-pips { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.std-pips i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+.std-pips i.on { background: var(--accent); }
+.std-guess { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+#app .std-guess .btn { min-height: 52px; padding: 0; font: 900 1.4rem var(--display); }
+@media (max-width: 420px) { .std-seen { grid-template-columns: repeat(7, 1fr); } }
+/* Beer Pong */
+.bp-head { --tc: var(--accent); }
+.bp-head .kicker { color: var(--tc); font-size: .85rem; }
+.bp-throws { margin: 0 0 8px; color: var(--muted); }
+.bp-fire { color: #ff9a3c; }
+.bp-rack { --tc: var(--accent); position: relative; margin: 6px auto 22px; }
+.bp-cup { position: absolute; padding: 4%; background: none; border: 0; cursor: pointer; }
+.bp-cup::before { content: ""; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--tc); box-shadow: inset 0 0 0 5px color-mix(in srgb, #fff 35%, var(--tc)); transition: transform .15s, opacity .2s; }
+.bp-cup:active::before { transform: scale(.85); }
+.bp-cup.hit::before { background: none; box-shadow: inset 0 0 0 2px var(--line); }
+.bp-cup:disabled { cursor: default; }
+.bp-rack:not(.target) .bp-cup::before { opacity: .55; }
+.bp-left { position: absolute; right: 0; bottom: -18px; font: .7rem var(--mono); color: var(--muted); }
+/* My card packs */
+.pk-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.pk-item { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.pk-item.off { opacity: .6; }
+.pk-open { flex: 1; display: grid; gap: 2px; text-align: left; padding: 10px; background: none; border: 0; color: var(--text); cursor: pointer; font: inherit; }
+.pk-open b { font: 900 1.3rem/1 var(--display); text-transform: uppercase; }
+.pk-open span { color: var(--muted); font-size: .85rem; }
+.pk-sw { flex: none; width: 50px; height: 30px; border-radius: 999px; border: 0; background: var(--line); position: relative; cursor: pointer; }
+.pk-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: transform .2s; }
+.pk-sw[aria-checked="true"] { background: var(--accent); }
+.pk-sw[aria-checked="true"]::after { transform: translateX(20px); background: var(--bg); }
+.pk-empty { display: grid; gap: 6px; padding: 22px; margin: 0 0 18px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; }
+.pk-empty b { font: 900 1.4rem var(--display); text-transform: uppercase; }
+.pk-empty span { color: var(--muted); }
+.pk-back { align-self: flex-start; margin: 0 0 6px; }
+.pk-name { width: 100%; margin: 0 0 14px; padding: 6px 0; background: none; border: 0; border-bottom: 2px solid var(--line); color: var(--text); font: 900 2.2rem/1 var(--display); text-transform: uppercase; outline: none; }
+.pk-name:focus { border-color: var(--accent); }
+.pk-types { display: flex; flex-wrap: wrap; gap: 6px; }
+.pk-types button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 .78rem var(--body); cursor: pointer; }
+.pk-types button[aria-checked="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.pk-help { margin: 8px 0 10px; }
+.pk-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 1rem/1.4 var(--body); resize: vertical; outline: none; }
+.pk-input:focus { border-color: var(--accent); }
+#app .pk-add { margin-top: 8px; }
+.pk-head { margin: 18px 0 6px; }
+.pk-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pk-cards li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 10px 6px 10px 12px; border-radius: 10px; background: var(--surface); }
+.pk-cards.preview li { grid-template-columns: auto 1fr; }
+.pk-t { padding: 3px 7px; border-radius: 6px; background: var(--line); font: 600 .62rem var(--mono); text-transform: uppercase; white-space: nowrap; }
+.pk-x-text { overflow-wrap: anywhere; line-height: 1.35; }
+.pk-del { width: 32px; height: 32px; margin-top: -4px; border: 0; background: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+.pk-foot { display: flex; justify-content: center; margin: 10px 0; }
+.pk-link { width: 100%; min-height: 120px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: .8rem var(--mono); }
+.pk-toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 900; max-width: 90vw; padding: 12px 18px; border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+/* Share results button on the end screen */
+.share-res { display: block; margin: 18px auto 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--accent); font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+.share-res:disabled { opacity: .6; }
+/* House rules shown on game setup */
+.house-box { margin: 6px 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border-left: 3px solid var(--accent); }
+.house-box .label { margin: 0 0 6px; }
+.house-box ul { margin: 0; padding-left: 18px; line-height: 1.5; }

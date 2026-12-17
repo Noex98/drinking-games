@@ -357,6 +357,162 @@
   `;
   style.textContent += css3;
 
+  /* ---------- party tools: spinner, timer, coin flip (one tap away on every screen) ---------- */
+  const TOOL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
+  const FATE = ['Drink 1', 'Give 2', 'Everyone drinks', 'Safe', 'Drink 2', 'Pick a buddy', 'Waterfall', 'Give 1'];
+  const SLICE_COLORS = ['#ff4fb8', '#3fe6ff', '#ffe14d', '#a873ff', '#4dff9a', '#ff5a5a', '#ff9a3c', '#6c8cff', '#f1eee8', '#ff7ad1'];
+  const svgEl = (tag, attrs, ...kids) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
+  const crewNames = () => { try { return (JSON.parse(store.get('hr.players')) || []).map(n => (n || '').trim()).filter(Boolean); } catch { return []; } };
+
+  function toolSpinner(body) {
+    let mode = crewNames().length >= 2 ? 'crew' : 'fate', turn = 0, spinning = false;
+    const wrap = el('div', { class: 'aj-wheel-wrap' });
+    const out = el('p', { class: 'aj-tool-out', 'aria-live': 'polite' }, 'Tap spin');
+    const modeRow = el('div', { class: 'aj-pen aj-tool-mode' });
+    let wheel, items;
+    function draw() {
+      items = mode === 'crew' ? crewNames() : FATE;
+      if (mode === 'crew' && items.length < 2) items = ['Add players', 'on the main page'];
+      const n = items.length, R = 100;
+      wheel = svgEl('svg', { viewBox: '-105 -105 210 210', class: 'aj-wheel' });
+      const g = svgEl('g', {});
+      items.forEach((name, i) => {
+        const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+        const p = `M0 0 L${R * Math.cos(a0)} ${R * Math.sin(a0)} A${R} ${R} 0 ${n === 1 ? 1 : 0} 1 ${R * Math.cos(a1)} ${R * Math.sin(a1)} Z`;
+        g.append(svgEl('path', { d: p, fill: SLICE_COLORS[i % SLICE_COLORS.length], stroke: '#0b0a0d', 'stroke-width': 1.5 }));
+        const mid = (a0 + a1) / 2, deg = mid * 180 / Math.PI;
+        const label = name.length > 14 ? name.slice(0, 13) + '…' : name;
+        g.append(svgEl('text', { x: 58, y: 0, transform: `rotate(${deg})`, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'aj-wheel-t' }, label));
+      });
+      wheel.append(g, svgEl('circle', { r: 12, fill: '#0b0a0d', stroke: '#f1eee8', 'stroke-width': 2 }));
+      wheel.style.transform = `rotate(${turn}deg)`;
+      wrap.replaceChildren(el('div', { class: 'aj-wheel-pin', 'aria-hidden': 'true' }), wheel);
+      modeRow.replaceChildren(...[['crew', 'Players'], ['fate', 'Fate']].map(([k, t]) =>
+        el('button', { type: 'button', 'aria-pressed': String(mode === k), onclick: () => { if (!spinning) { mode = k; out.textContent = 'Tap spin'; draw(); } } }, t)));
+    }
+    function spin() {
+      if (spinning) return;
+      spinning = true; out.textContent = '…';
+      const n = items.length, pick = Math.floor(Math.random() * n);
+      // the pin is at the top: slice `pick` centre must end at -90deg (top)
+      const centre = (pick + .5) / n * 360;
+      const target = 360 * 5 + (360 - centre);
+      turn = turn - (turn % 360) + target;
+      wheel.style.transition = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 3.2s cubic-bezier(.15,.85,.2,1)';
+      wheel.style.transform = `rotate(${turn}deg)`;
+      AJ.sfx('dice');
+      setTimeout(() => { spinning = false; out.textContent = items[pick]; AJ.sfx('win'); AJ.buzz([30, 40, 30]); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 3250);
+    }
+    draw();
+    body.replaceChildren(modeRow, wrap, out, el('button', { type: 'button', class: 'aj-btn main', onclick: spin }, 'Spin'));
+  }
+
+  let timer = null;
+  function toolTimer(body) {
+    const CIRC = 2 * Math.PI * 52;
+    let total = 30, left = 30, running = false, last = 0;
+    const ring = svgEl('circle', { r: 52, cx: 60, cy: 60, class: 'aj-ring-fg', 'stroke-dasharray': CIRC, 'stroke-dashoffset': 0 });
+    const num = el('div', { class: 'aj-timer-n' });
+    const go = el('button', { type: 'button', class: 'aj-btn main' });
+    const presets = el('div', { class: 'aj-pen aj-tool-mode' });
+    function paint() {
+      const s = Math.ceil(left);
+      num.textContent = s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
+      ring.setAttribute('stroke-dashoffset', String(CIRC * (1 - left / total)));
+      num.classList.toggle('hot', running && left <= 5);
+      go.textContent = running ? 'Pause' : left <= 0 ? 'Again' : left < total ? 'Resume' : 'Start';
+      presets.replaceChildren(...[10, 30, 60, 120].map(t => el('button', { type: 'button', 'aria-pressed': String(total === t), onclick: () => { stop(); total = left = t; paint(); } }, t >= 60 ? `${t / 60} min` : `${t}s`)));
+    }
+    function stop() { running = false; cancelAnimationFrame(timer); timer = null; }
+    function tick(t) {
+      if (!running) return;
+      const prev = Math.ceil(left);
+      left = Math.max(0, left - (t - last) / 1000); last = t;
+      if (Math.ceil(left) !== prev && left > 0 && left <= 5) AJ.sfx('tap');
+      if (left <= 0) { stop(); AJ.sfx('ding'); AJ.buzz([200, 100, 200]); }
+      paint();
+      if (running) timer = requestAnimationFrame(tick);
+    }
+    go.addEventListener('click', () => {
+      if (running) { stop(); paint(); return; }
+      if (left <= 0) left = total;
+      running = true; last = performance.now(); timer = requestAnimationFrame(tick); paint();
+    });
+    paint();
+    body.replaceChildren(presets,
+      el('div', { class: 'aj-timer' }, svgEl('svg', { viewBox: '0 0 120 120', class: 'aj-ring' }, svgEl('circle', { r: 52, cx: 60, cy: 60, class: 'aj-ring-bg' }), ring), num),
+      go, el('button', { type: 'button', class: 'aj-small', onclick: () => { stop(); left = total; paint(); } }, 'Reset'));
+  }
+
+  function toolCoin(body) {
+    const coin = el('div', { class: 'aj-coin' }, el('span', { class: 'aj-coin-h' }, 'H'), el('span', { class: 'aj-coin-t' }, 'T'));
+    const out = el('p', { class: 'aj-tool-out', 'aria-live': 'polite' }, 'Call it in the air');
+    let flips = 0, busy = false;
+    function flip() {
+      if (busy) return;
+      busy = true; out.textContent = '…';
+      const heads = Math.random() < .5;
+      flips++;
+      coin.style.transition = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 1.1s cubic-bezier(.3,.6,.3,1)';
+      coin.style.transform = `rotateY(${flips * 1800 + (heads ? 0 : 180)}deg)`;
+      AJ.sfx('flip');
+      setTimeout(() => { busy = false; out.textContent = heads ? 'Heads' : 'Tails'; AJ.sfx('tap'); AJ.buzz(30); }, 1150);
+    }
+    coin.addEventListener('click', flip);
+    body.replaceChildren(el('div', { class: 'aj-coin-stage' }, coin), out, el('button', { type: 'button', class: 'aj-btn main', onclick: flip }, 'Flip'));
+  }
+
+  AJ.tools = function (which = 'spin') {
+    if (document.querySelector('.aj-tools')) return;
+    const body = el('div', { class: 'aj-tool-body' });
+    const tabs = el('div', { class: 'aj-tool-tabs', role: 'tablist' });
+    const TABS = [['spin', 'Who drinks?', toolSpinner], ['timer', 'Timer', toolTimer], ['coin', 'Coin', toolCoin]];
+    function show(k) {
+      if (timer) { cancelAnimationFrame(timer); timer = null; }
+      tabs.replaceChildren(...TABS.map(([id, label]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(id === k), onclick: () => show(id) }, label)));
+      TABS.find(t => t[0] === k)[2](body);
+    }
+    const close = () => { if (timer) { cancelAnimationFrame(timer); timer = null; } v.remove(); removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    const v = el('div', { class: 'aj-veil aj-tools', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Party tools' },
+      el('div', { class: 'aj-box' }, el('button', { type: 'button', class: 'aj-tools-x', 'aria-label': 'Close', onclick: close }, '×'), tabs, body));
+    v.addEventListener('click', e => { if (e.target === v) close(); });
+    addEventListener('keydown', esc);
+    document.body.append(v);
+    show(which);
+  };
+  AJ.toolsButton = () => { const b = el('button', { type: 'button', class: 'aj-tools-btn', 'aria-label': 'Party tools: spinner, timer, coin', title: 'Spinner, timer, coin' }); b.innerHTML = TOOL_IC; b.addEventListener('click', () => AJ.tools()); return b; };
+
+  style.textContent += `
+  .aj-tools-btn { width: 34px; height: 34px; display: inline-grid; place-items: center; padding: 0; background: none; border: 0; border-radius: 10px; color: #f1eee8; cursor: pointer; }
+  .aj-tools-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .mast .aj-tools-btn { position: absolute; top: 20px; right: 92px; width: 40px; height: 40px; border: 1px solid var(--line, #27242d); border-radius: 6px; background: var(--surface, #131217); }
+  @media (max-width: 560px) { .mast .aj-tools-btn { top: 14px; right: 84px; } }
+  .aj-tools .aj-box { position: relative; padding-top: 22px; text-align: center; }
+  .aj-tools-x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; background: none; border: 0; color: #a6a1b0; font-size: 1.6rem; cursor: pointer; }
+  .aj-tool-tabs { display: flex; gap: 6px; margin: 0 36px 18px 0; }
+  .aj-tool-tabs button { flex: 1; min-height: 40px; padding: 0 8px; border-radius: 10px; border: 1px solid #27242d; background: none; color: #a6a1b0; font: 600 .72rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+  .aj-tool-tabs button[aria-selected="true"] { background: #ff4fb8; border-color: #ff4fb8; color: #0b0a0d; }
+  .aj-tool-mode { margin: 0 auto 14px; }
+  .aj-tool-out { min-height: 2.2em; margin: 12px 0 14px !important; color: #f1eee8 !important; font: 900 2rem/1.1 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; }
+  .aj-wheel-wrap { position: relative; width: min(260px, 70vw); margin: 0 auto; }
+  .aj-wheel { display: block; width: 100%; height: auto; }
+  .aj-wheel-t { font: 700 11px Archivo, system-ui, sans-serif; fill: #0b0a0d; }
+  .aj-wheel-pin { position: absolute; z-index: 1; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #f1eee8; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+  .aj-timer { position: relative; width: min(220px, 60vw); margin: 0 auto 16px; }
+  .aj-ring { display: block; width: 100%; transform: rotate(-90deg); }
+  .aj-ring-bg, .aj-ring-fg { fill: none; stroke-width: 8; }
+  .aj-ring-bg { stroke: #27242d; }
+  .aj-ring-fg { stroke: #ff4fb8; stroke-linecap: round; }
+  .aj-timer-n { position: absolute; inset: 0; display: grid; place-items: center; font: 900 3.6rem 'Big Shoulders Display', Impact, sans-serif; color: #f1eee8; }
+  .aj-timer-n.hot { color: #ff5a5a; animation: aj-beat 1s infinite; }
+  @keyframes aj-beat { 50% { transform: scale(1.08); } }
+  .aj-coin-stage { perspective: 800px; padding: 18px 0 6px; }
+  .aj-coin { position: relative; width: 140px; height: 140px; margin: 0 auto; transform-style: preserve-3d; cursor: pointer; }
+  .aj-coin span { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font: 900 3.6rem 'Big Shoulders Display', Impact, sans-serif; backface-visibility: hidden; background: #ffe14d; color: #0b0a0d; border: 6px solid #e0c12f; }
+  .aj-coin .aj-coin-t { transform: rotateY(180deg); background: #e8e3d6; border-color: #c9c3b4; }
+  `;
+
   /* ---------- start ---------- */
   function start() {
     splash();
@@ -364,7 +520,9 @@
     document.querySelectorAll('[data-aj-penalty]').forEach(slot => slot.replaceChildren(AJ.penaltySwitch()));
     document.querySelectorAll('[data-aj-sound]').forEach(slot => slot.replaceChildren(AJ.soundButton()));
     const restart = document.querySelector('.bar [data-restart]');
-    if (restart) { const right = el('span', { class: 'aj-right' }); restart.replaceWith(right); right.append(...[document.querySelector('.bar .hr-undo'), AJ.soundButton(), restart].filter(Boolean)); }
+    if (restart) { const right = el('span', { class: 'aj-right' }); restart.replaceWith(right); right.append(...[document.querySelector('.bar .hr-undo'), AJ.toolsButton(), AJ.soundButton(), restart].filter(Boolean)); }
+    const crewBtn = document.querySelector('.mast .crew');
+    if (crewBtn) crewBtn.before(AJ.toolsButton());
     if (isPlay) keepAwake();
     recentAndCrew();
     if (!store.get('aj.age')) welcome();

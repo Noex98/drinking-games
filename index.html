@@ -12,12 +12,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AJ Games">
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.8">
-<link rel="stylesheet" href="themes/themes.css?v=11">
+<link rel="stylesheet" href="themes/themes.css?v=12">
 <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
 </head>
 <body>
@@ -31,12 +31,14 @@
 
 <main>
   <a class="newgame v-mine" href="#create">+ New game</a>
+  <a class="pick-cta v-mine" href="play/packs.html">Your card packs: <b>dares, questions, inside jokes</b> →</a>
   <div id="aj-top-slot" class="v-games"></div>
   <a class="party-cta v-games" href="play/party.html">
     <span class="pc-txt"><b>Start the party</b><span>Dares, votes, rules and mini-games, all mixed</span></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
   </a>
   <a class="pick-cta v-games" href="#pick">Not sure? <b>What should we play?</b> →</a>
+  <a class="pick-cta v-games" href="play/packs.html">Make it yours: <b>write your own cards</b> →</a>
   <input type="search" id="q" class="search" placeholder="Search" autocomplete="off">
   <div class="have" role="radiogroup" aria-label="Category">
     <input type="radio" name="cat" id="c-all" value="all" class="sr" checked><label for="c-all">All</label>
@@ -63,16 +65,17 @@
     <li data-eq="cards"><a href="#kings-cup"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">King's Cup</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–12</span></a></li>
     <li data-eq="dice"><a href="#liars-dice"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Liar's Dice</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–6</span></a></li>
     <li data-eq="dice"><a href="#mia"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Mia</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–10</span></a></li>
-    <li data-eq="cups"><a href="#beer-pong"><span class="name">Beer Pong</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–4</span></a></li>
+    <li data-eq="cups"><a href="#beer-pong"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Beer Pong</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2–4</span></a></li>
     <li data-eq="nothing"><a href="#never-have-i-ever"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Never Have I Ever</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
+    <li data-eq="nothing"><a href="#truth-or-drink"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Truth or Drink</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2+</span></a></li>
     <li data-eq="cups"><a href="#flip-cup"><span class="name">Flip Cup</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>6–16</span></a></li>
     <li data-eq="cups"><a href="#rage-cage"><span class="name">Rage Cage</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>6+</span></a></li>
     <li data-eq="cups"><a href="#quarters"><span class="name">Quarters</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
     <li data-eq="cards"><a href="#pyramid"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Pyramid</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–10</span></a></li>
     <li data-eq="cards"><a href="#higher-or-lower"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Higher or Lower</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>2+</span></a></li>
-    <li data-eq="cards"><a href="#screw-the-dealer"><span class="name">Screw the Dealer</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–8</span></a></li>
+    <li data-eq="cards"><a href="#screw-the-dealer"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Screw the Dealer</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–8</span></a></li>
     <li data-eq="nothing"><a href="#most-likely-to"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Most Likely To</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
-    <li data-eq="nothing"><a href="#paranoia"><span class="name">Paranoia</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>4+</span></a></li>
+    <li data-eq="nothing"><a href="#paranoia"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Paranoia</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>4+</span></a></li>
     <li data-eq="music"><a href="#opus"><span class="play-tag" title="Play it on the phone" aria-label="Play it on the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="2.8"/><path d="M10.5 3.6h3"/><rect x="7.4" y="7" width="9.2" height="9.2" rx="1.6"/><circle class="f" cx="9.8" cy="9.4" r="1.1"/><circle class="f" cx="12" cy="11.6" r="1.1"/><circle class="f" cx="14.2" cy="13.8" r="1.1"/></svg></span><span class="name">Opus</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3–12</span></a></li>
     <li data-eq="music"><a href="#thunderstruck"><span class="name">Thunderstruck</span><span class="meta"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>3+</span></a></li>
   </ol>
@@ -175,6 +178,7 @@
   <a href="#" class="close">← Back</a>
   <h2>Beer Pong</h2>
   <p class="aka">20 cups, 2 balls · 2–4 players</p>
+  <a class="play-btn" href="play/beer-pong.html">Play →</a>
   <h3>Rules</h3>
   <ol class="rules">
     <li>Two teams, 10 cups each in a triangle.</li>
@@ -297,6 +301,7 @@
   <a href="#" class="close">← Back</a>
   <h2>Screw the Dealer</h2>
   <p class="aka">one deck · 3–8 players</p>
+  <a class="play-btn" href="play/screw-the-dealer.html">Play →</a>
   <h3>Rules</h3>
   <ol class="rules">
     <li>Guess the top card's rank. Wrong: dealer says higher/lower, guess again.</li>
@@ -327,10 +332,24 @@
   </ul></details>
 </article></section>
 
+<section id="truth-or-drink" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>Truth or Drink</h2>
+  <p class="aka">nothing needed · 2+ players</p>
+  <a class="play-btn" href="play/truth-or-drink.html">Play →</a>
+  <h3>Rules</h3>
+  <ol class="rules">
+    <li>Take turns. Someone reads you a personal question.</li>
+    <li>Answer honestly, or drink and keep your secret.</li>
+    <li>Mild, Spicy and Wild decks. Mix as you like.</li>
+  </ol>
+</article></section>
+
 <section id="paranoia" class="detail"><article class="page">
   <a href="#" class="close">← Back</a>
   <h2>Paranoia</h2>
   <p class="aka">nothing needed · 4+ players</p>
+  <a class="play-btn" href="play/paranoia.html">Play →</a>
   <h3>Rules</h3>
   <ol class="rules">
     <li>Whisper a "who here…" question to your left.</li>
@@ -480,6 +499,7 @@ const ICONS = {
   'higher-or-lower': '<rect class="d" x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path d="M12 6.4v4.2M9.8 8.6 12 6.4l2.2 2.2M12 13.4v4.2M9.8 15.4l2.2 2.2 2.2-2.2"/>',
   'screw-the-dealer': '<rect class="d" x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path d="M9.6 9.6a2.4 2.4 0 1 1 4.8 0c0 1.8-2.4 2-2.4 3.8"/>' + DOT(12, 16.8),
   'most-likely-to': '<circle class="d" cx="16.5" cy="7.2" r="3.3"/><path class="d" d="M11 20.5c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6z"/><path d="M2.5 12.2h6M6 9.4l2.8 2.8L6 15"/>',
+  'truth-or-drink': '<path class="d" d="M4 4.5h11a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H9.5L6 18.5v-3H4A2.5 2.5 0 0 1 1.5 13V7A2.5 2.5 0 0 1 4 4.5z" transform="translate(2 0)"/><path d="M9.6 8.6a1.9 1.9 0 1 1 3.4 1.2c-.6.6-1.2 1-1.2 1.8"/>' + DOT(11.8, 13.4, 1),
   'paranoia': '<path class="d" d="M5.6 4h12.8A2.6 2.6 0 0 1 21 6.6v7.8a2.6 2.6 0 0 1-2.6 2.6H11l-4.4 3.6V17h-1a2.6 2.6 0 0 1-2.6-2.6V6.6A2.6 2.6 0 0 1 5.6 4z"/>' + DOT(8.5, 10.5) + DOT(12, 10.5) + DOT(15.5, 10.5),
   'thunderstruck': '<path class="d" d="M13.6 2.2 5 13.4h6.2L9.6 21.8 19 10.4h-6.4z"/>',
   'opus': '<rect class="d" x="3" y="13.5" width="3.4" height="7.5" rx="1.2"/><rect class="d" x="7.9" y="9.5" width="3.4" height="11.5" rx="1.2"/><rect class="d" x="12.8" y="5.5" width="3.4" height="15.5" rx="1.2"/><rect class="d" x="17.7" y="11" width="3.4" height="10" rx="1.2"/>',
@@ -561,6 +581,43 @@ function decorateDetail(li) {
   facts.append(el('span', 'fact k', EQ[li.dataset.eq] || 'no gear'));
   if (page.querySelector('.play-btn')) facts.append(el('span', 'fact', 'Play on the phone'));
   (page.querySelector('.aka') || hero).after(facts);
+  art.append(houseRules(li.dataset.id));
+}
+
+// ---------- house rules: your own tweaks per game (this device only; games show them on their setup screen) ----------
+const HOUSE_KEY = 'aj.house';
+function loadHouse() { try { return JSON.parse(localStorage.getItem(HOUSE_KEY)) || {}; } catch { return {}; } }
+function houseRules(id) {
+  const box = el('div', 'house');
+  box.append(el('h3', null, 'Your house rules'));
+  const list = el('ul', 'house-list');
+  const form = el('form', 'house-add');
+  const input = el('input');
+  input.type = 'text'; input.maxLength = 140; input.placeholder = 'e.g. 5 = rhyme time'; input.setAttribute('aria-label', 'New house rule');
+  const add = el('button', null, 'Add'); add.type = 'submit';
+  form.append(input, add);
+  function paint() {
+    const rules = loadHouse()[id] || [];
+    list.replaceChildren(...rules.map((r, i) => {
+      const li = el('li', null, r);
+      const x = el('button', 'house-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove house rule');
+      x.addEventListener('click', () => { const all = loadHouse(); all[id].splice(i, 1); if (!all[id].length) delete all[id]; localStorage.setItem(HOUSE_KEY, JSON.stringify(all)); paint(); });
+      li.append(x);
+      return li;
+    }));
+    box.classList.toggle('has', rules.length > 0);
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = input.value.replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    const all = loadHouse(); (all[id] = all[id] || []).push(t);
+    try { localStorage.setItem(HOUSE_KEY, JSON.stringify(all)); } catch {}
+    input.value = ''; paint();
+  });
+  paint();
+  box.append(list, form, el('p', 'house-note', 'Saved on this phone. Games you can play here show them before you start.'));
+  return box;
 }
 
 function setRange(li) {
