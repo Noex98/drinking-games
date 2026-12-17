@@ -4,6 +4,7 @@
   const { el, btn } = HR;
 
   let S = null; // game state, set in start()
+  HR.track(() => S);
 
   HR.setup({
     game: 'Never Have I Ever',

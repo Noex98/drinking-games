@@ -3,7 +3,7 @@
  * Google Fonts: cache first.
  * Bump VERSION when adding or renaming files.
  */
-const VERSION = 'aj-v3';
+const VERSION = 'aj-v5';
 const FILES = [
     './',
     'index.html',

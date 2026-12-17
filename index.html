@@ -12,12 +12,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AJ Games">
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=6" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.8">
-<link rel="stylesheet" href="themes/themes.css?v=10">
+<link rel="stylesheet" href="themes/themes.css?v=11">
 <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
 </head>
 <body>
@@ -31,10 +31,12 @@
 
 <main>
   <a class="newgame v-mine" href="#create">+ New game</a>
+  <div id="aj-top-slot" class="v-games"></div>
   <a class="party-cta v-games" href="play/party.html">
     <span class="pc-txt"><b>Start the party</b><span>Dares, votes, rules and mini-games, all mixed</span></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
   </a>
+  <a class="pick-cta v-games" href="#pick">Not sure? <b>What should we play?</b> →</a>
   <input type="search" id="q" class="search" placeholder="Search" autocomplete="off">
   <div class="have" role="radiogroup" aria-label="Category">
     <input type="radio" name="cat" id="c-all" value="all" class="sr" checked><label for="c-all">All</label>
@@ -379,6 +381,29 @@
   </ul></details>
 </article></section>
 
+<section id="pick" class="detail"><article class="page">
+  <a href="#" class="close">← Back</a>
+  <h2>What should we play?</h2>
+  <form id="pick-form" class="pick" autocomplete="off">
+    <p class="pick-q">How many of you?</p>
+    <div class="pick-row" id="pick-n"></div>
+    <p class="pick-q">What have you got? <small>Pick any</small></p>
+    <div class="pick-row">
+      <input type="checkbox" id="pk-cards" value="cards" class="sr"><label for="pk-cards">Cards</label>
+      <input type="checkbox" id="pk-dice" value="dice" class="sr"><label for="pk-dice">Dice</label>
+      <input type="checkbox" id="pk-cups" value="cups" class="sr"><label for="pk-cups">Cups &amp; a ball</label>
+      <input type="checkbox" id="pk-music" value="music" class="sr"><label for="pk-music">Speaker</label>
+    </div>
+    <p class="pick-q">What's the vibe?</p>
+    <div class="pick-row">
+      <input type="radio" name="vibe" id="pk-chill" value="chill" class="sr" checked><label for="pk-chill">Chill</label>
+      <input type="radio" name="vibe" id="pk-rowdy" value="rowdy" class="sr"><label for="pk-rowdy">Rowdy</label>
+    </div>
+  </form>
+  <h3>Try these</h3>
+  <ol id="pick-out" class="pick-out"></ol>
+</article></section>
+
 <section id="players" class="detail"><article class="page">
   <a href="#" class="close">← Back</a>
   <h2>Players</h2>
@@ -692,6 +717,48 @@ document.addEventListener('click', e => {
 document.querySelector('.newgame').addEventListener('click', () => { editing = null; });
 document.querySelectorAll('.tabbar a').forEach(a => a.addEventListener('click', () => { returnY = 0; window.scrollTo(0, 0); }));
 window.addEventListener('hashchange', route);
+
+// ---------- "What should we play?" ----------
+// Rowdy = loud, physical, fast. Chill = talking, guessing, sitting down.
+const ROWDY = new Set(['beer-pong', 'flip-cup', 'rage-cage', 'kings-cup', 'thunderstruck', 'ride-the-bus', 'quarters', 'opus', 'screw-the-dealer']);
+const pickN = document.getElementById('pick-n');
+[2, 3, 4, 5, 6, 8, 10].forEach((n, i, all) => {
+  const id = 'pk-n' + n;
+  pickN.insertAdjacentHTML('beforeend', `<input type="radio" name="n" id="${id}" value="${n}" class="sr"${n === 4 ? ' checked' : ''}><label for="${id}">${i === all.length - 1 ? n + '+' : n}</label>`);
+});
+function suggest() {
+  const f = document.getElementById('pick-form');
+  const n = +f.querySelector('[name=n]:checked').value;
+  const have = new Set([...f.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value));
+  const vibe = f.querySelector('[name=vibe]:checked').value;
+  const scored = [...toc.querySelectorAll('li:not(.is-mine)')].map(li => {
+    const min = +li.dataset.min || 1, max = li.dataset.max ? +li.dataset.max : 99;
+    const phone = !!li.querySelector('.play-tag');
+    const gearOk = li.dataset.eq === 'nothing' || phone || have.has(li.dataset.eq);
+    if (n < min || n > max || !gearOk) return null;
+    let score = 0;
+    if ((vibe === 'rowdy') === ROWDY.has(li.dataset.id)) score += 3;
+    if (phone) score += 2;                       // nothing to set up
+    if (have.has(li.dataset.eq)) score += 3;     // uses what you brought
+    return { li, score, phone };
+  }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 3);
+  const out = document.getElementById('pick-out');
+  out.replaceChildren(...scored.map(({ li, phone }) => {
+    const name = li.querySelector('.name').textContent;
+    const row = el('li');
+    const a = el('a', 'pick-game'); a.href = '#' + li.dataset.id;
+    const ic = li.querySelector('.ic'); if (ic) a.append(ic.cloneNode(true));
+    a.append(el('span', 'pick-name', name));
+    row.style.setProperty('--c', KCOL[li.dataset.eq] || '#ff4fb8');
+    row.append(a);
+    if (phone) { const p = el('a', 'pick-play', 'Play'); p.href = `play/${li.dataset.id}.html`; row.append(p); }
+    return row;
+  }));
+  if (!scored.length) out.replaceChildren(el('li', 'pick-none', 'Nothing fits. Try Party mode: it needs only this phone.'));
+}
+document.getElementById('pick-form').addEventListener('change', suggest);
+addEventListener('hashchange', () => { if (location.hash === '#pick') suggest(); });
+if (location.hash === '#pick') setTimeout(suggest);
 
 // ---------- start ----------
 toc.querySelectorAll('li').forEach(li => {

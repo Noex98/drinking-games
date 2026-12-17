@@ -34,6 +34,7 @@
   /* ---------- game ---------- */
 
   let S; // game state
+  HR.track(() => S);
 
   function newGame(players, opts) {
     const deck = HR.newDeck();
@@ -79,10 +80,10 @@
       HR.el('p', { class: 'kicker' }, S.streak ? `${p.name} · streak ${S.streak}` : p.name),
       HR.el('div', { class: 'stage' }, HR.cardEl(top(), { size: 'lg' })),
       HR.el('p', { class: 'center muted hol-risk' }, `Wrong: drink ${risk}`),
+      rowStrip(),
       HR.el('div', { class: 'choice-row' },
         HR.btn('Higher', () => guess('higher')),
         HR.btn('Lower', () => guess('lower'))),
-      rowStrip(),
     );
   }
 
@@ -132,8 +133,8 @@
         HR.cardEl(prev, { size: 'md' }),
         nextEl),
       HR.el('div', { class: `result ${right ? 'win' : 'lose'}` }, HR.el('b', null, msg)),
-      actions,
       rowStrip(right ? 'hit' : null),
+      actions,
     );
   }
 

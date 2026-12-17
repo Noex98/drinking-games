@@ -63,6 +63,7 @@
   /* ---------- game ---------- */
 
   let S; // game state
+  HR.track(() => S);
   let deckCount = 0;
 
   function freshDeck() {

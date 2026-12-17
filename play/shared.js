@@ -47,6 +47,75 @@
     app.replaceChildren(...body, ...(dock.length ? [HR.el('div', { class: 'dock' }, dock)] : []));
     app.classList.remove('screen-in'); void app.offsetWidth; app.classList.add('screen-in'); // replay the entrance
     window.scrollTo(0, 0);
+    remember(list[0]);
+  };
+
+  /* ---------- undo ----------
+   * A game calls HR.track(() => S) once. After every screen we keep a copy of the state and the screen itself.
+   * Undo puts the state back *into the same objects* (so buttons that point at players still work)
+   * and shows the previous screen again. Pass-the-phone and setup screens are not undo points. */
+  let getState = null, inSetup = false;
+  const history = [];
+  HR.track = fn => { getState = fn; };
+  function snapshot(root) {
+    const pairs = new Map();
+    (function walk(o) {
+      if (!o || typeof o !== 'object' || pairs.has(o) || o instanceof Node) return;
+      const copy = o instanceof Set ? new Set(o) : o instanceof Map ? new Map(o) : Array.isArray(o) ? o.slice() : Object.assign({}, o);
+      pairs.set(o, copy);
+      for (const v of (o instanceof Set || o instanceof Map ? [...o.values(), ...(o instanceof Map ? o.keys() : [])] : Array.isArray(o) ? o : Object.values(o))) walk(v);
+    })(root);
+    return pairs;
+  }
+  function restore(pairs) {
+    for (const [o, copy] of pairs) {
+      if (o instanceof Set) { o.clear(); copy.forEach(v => o.add(v)); }
+      else if (o instanceof Map) { o.clear(); copy.forEach((v, k) => o.set(k, v)); }
+      else if (Array.isArray(o)) { o.length = 0; o.push(...copy); }
+      else { for (const k of Object.keys(o)) if (!(k in copy)) delete o[k]; Object.assign(o, copy); }
+    }
+  }
+  function remember(first) {
+    const S = getState && getState();
+    if (inSetup || !S || (first && first.classList && first.classList.contains('handoff'))) return paintUndo();
+    history.push({ root: S, pairs: snapshot(S), nodes: [...HR.app().childNodes] });
+    if (history.length > 40) history.shift();
+    paintUndo();
+  }
+  HR.clearUndo = () => { history.length = 0; paintUndo(); };
+  HR.undo = function () {
+    if (history.length < 2 || document.querySelector('.dialog')) return;
+    history.pop();
+    const prev = history[history.length - 1];
+    if (prev.root !== (getState && getState())) { HR.clearUndo(); return; }
+    restore(prev.pairs);
+    const app = HR.app();
+    app.replaceChildren(...prev.nodes);
+    app.classList.remove('screen-in'); void app.offsetWidth; app.classList.add('screen-in');
+    paintUndo();
+  };
+  const undoBtn = HR.el('button', { type: 'button', class: 'hr-undo', 'aria-label': 'Undo last step', onclick: () => HR.undo() },
+    HR.el('span', { 'aria-hidden': 'true' }, '↶'), ' Undo');
+  function paintUndo() { undoBtn.hidden = history.length < 2; }
+  paintUndo();
+  document.addEventListener('DOMContentLoaded', () => { const r = document.querySelector('.bar [data-restart]'); if (r && !undoBtn.isConnected) r.before(undoBtn); });
+
+  /* ---------- hold to reveal ----------
+   * HR.holdReveal(() => secretNode, coverNode): shows the cover; while a finger (or space bar) is held down,
+   * shows the secret. Lifting the finger hides it again, so people glancing over see nothing. */
+  HR.holdReveal = function (makeSecret, cover) {
+    const box = HR.el('div', { class: 'hold', role: 'button', tabindex: '0', 'aria-label': 'Hold to see' },
+      HR.el('div', { class: 'hold-cover' }, cover), HR.el('div', { class: 'hold-secret' }),
+      HR.el('p', { class: 'hold-hint' }, 'Hold to peek'));
+    const secret = box.querySelector('.hold-secret');
+    const show = e => { if (e) e.preventDefault(); if (box.classList.contains('on')) return; secret.replaceChildren(makeSecret()); box.classList.add('on'); window.AJ && AJ.buzz && AJ.buzz(10); };
+    const hide = () => { box.classList.remove('on'); secret.replaceChildren(); };
+    box.addEventListener('pointerdown', show);
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => box.addEventListener(ev, hide));
+    box.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') show(e); });
+    box.addEventListener('keyup', hide);
+    box.addEventListener('contextmenu', e => e.preventDefault());
+    return box;
   };
 
   /* ---------- player colours ---------- */
@@ -185,7 +254,21 @@
     for (const o of cfg.options || []) opts[o.id] = keep && o.id in HR._lastOpts ? HR._lastOpts[o.id] : o.default;
     HR._lastSetup = cfg;
 
+    // Names already saved (from the main page or a previous game): show them as one line with Edit.
+    let editing = !(names.length >= min && names.length <= max && names.every(n => (n || '').trim()));
+
     function draw() {
+      inSetup = true; history.length = 0;
+      const summary = HR.el('div', { class: 'crew-sum' },
+        HR.el('div', { class: 'crew-sum-names' }, names.map((n, i) => HR.el('span', { class: 'crew-sum-p' }, HR.badge(n, i), n))),
+        HR.btn('Edit', () => { editing = true; draw(); }, 'ghost', { class: 'btn ghost crew-sum-edit' }));
+      const settings = HR.el('div', { class: 'setrow' },
+        HR.el('span', { class: 'lbl' }, 'Penalty'), HR.el('span', { 'data-aj-penalty': '' }),
+        HR.el('span', { class: 'lbl' }, 'Sound'), HR.el('span', { 'data-aj-sound': '' }));
+      if (window.AJ && AJ.penaltySwitch) {
+        settings.querySelector('[data-aj-penalty]').append(AJ.penaltySwitch());
+        settings.querySelector('[data-aj-sound]').append(AJ.soundButton());
+      }
       const list = HR.el('ol', { class: 'players' }, names.map((n, i) =>
         HR.el('li', null,
           HR.badge(n || String(i + 1), i),
@@ -220,13 +303,15 @@
       HR.render(
         HR.title(cfg.game, cfg.intro),
         HR.el('h3', { class: 'label' }, `${cfg.playersLabel || 'Players'} · ${range}`),
-        list,
-        n < LIMIT ? HR.btn('+ Add player', () => { names.push(''); saveNames(names); draw(); setTimeout(() => { const ins = document.querySelectorAll('.players input'); ins[ins.length - 1]?.focus(); }, 0); }, 'ghost') : null,
+        editing ? list : summary,
+        editing && n < LIMIT ? HR.btn('+ Add player', () => { names.push(''); saveNames(names); draw(); setTimeout(() => { const ins = document.querySelectorAll('.players input'); ins[ins.length - 1]?.focus(); }, 0); }, 'ghost') : null,
         optionEls.length ? [HR.el('h3', { class: 'label' }, 'Options'), HR.el('div', { class: 'opts' }, optionEls)] : null,
+        settings,
         HR.el('p', { class: 'err', id: 'setup-err' }),
         fix ? HR.el('p', { class: 'count-warn', role: 'status' }, fix) : null,
         startBtn,
       );
+      inSetup = false;
     }
 
     function start() {
@@ -237,6 +322,14 @@
       if (dup) { document.getElementById('setup-err').textContent = 'Same name twice.'; return; }
       saveNames(names.map(n => (n || '').trim()));
       HR._lastPlayers = cleaned;
+      HR.clearUndo();
+      // Recently played (shown at the top of the main page)
+      try {
+        const id = location.pathname.split('/').pop().replace('.html', '');
+        const recent = (JSON.parse(localStorage.getItem('aj.recent')) || []).filter(r => r.id !== id);
+        recent.unshift({ id, name: cfg.game });
+        localStorage.setItem('aj.recent', JSON.stringify(recent.slice(0, 3)));
+      } catch { /* private mode */ }
       HR._lastOpts = Object.assign({}, opts);
       cfg.onStart(cleaned.map((name, id) => ({ id, name })), Object.assign({}, opts));
     }
@@ -248,6 +341,7 @@
   HR.replay = function () {
     const cfg = HR._lastSetup;
     if (!cfg || !HR._lastPlayers) return location.reload();
+    HR.clearUndo();
     cfg.onStart(HR._lastPlayers.map((name, id) => ({ id, name })), Object.assign({}, HR._lastOpts));
   };
 

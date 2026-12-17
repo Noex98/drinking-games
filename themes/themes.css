@@ -419,3 +419,24 @@ html.t-neonlite .toc .ic svg { width: 36px; height: 36px; }
   .toc a:active, .party-cta:active { transform: scale(.98); }
 }
 @keyframes row-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* "What should we play?" */
+.pick-cta { display: block; margin: -10px 0 22px; padding: 12px 4px; color: #a6a1b0; text-decoration: none; font-size: .95rem; }
+.pick-cta b { color: #f1eee8; }
+.pick-cta:hover b { color: #ff4fb8; }
+.pick-q { margin: 22px 0 10px; font-weight: 600; }
+.pick-q small { color: #a6a1b0; font-weight: 400; margin-left: 6px; }
+.pick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-row label { min-height: 44px; min-width: 48px; padding: 0 16px; display: inline-grid; place-items: center; border: 1px solid #27242d; border-radius: 10px; font: 600 .8rem var(--mono, monospace); text-transform: uppercase; cursor: pointer; }
+.pick-row input:checked + label { background: #f1eee8; border-color: #f1eee8; color: #0b0a0d; }
+.pick-row input:focus-visible + label { outline: 2px solid #ff4fb8; outline-offset: 2px; }
+.pick-out { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.pick-out li { display: flex; align-items: center; gap: 10px; }
+.pick-game { flex: 1; display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid #27242d; border-radius: 14px; background: #131217; color: #f1eee8; text-decoration: none; }
+.pick-game:hover { border-color: var(--c); }
+.pick-game .ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 13%, #131217); }
+.pick-game .ic svg { width: 30px; height: 30px; fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pick-game .ic svg .d { fill: var(--c); fill-opacity: .3; } .pick-game .ic svg .f { fill: var(--c); stroke: none; } .pick-game .ic svg .o { fill: color-mix(in srgb, var(--c) 13%, #131217); stroke: none; }
+.pick-name { font: 900 1.5rem/1 var(--display); text-transform: uppercase; }
+.pick-play { flex: none; min-height: 72px; padding: 0 18px; display: grid; place-items: center; border-radius: 14px; background: #ff4fb8; color: #0b0a0d; text-decoration: none; font: 600 .8rem var(--mono, monospace); text-transform: uppercase; }
+.pick-none { color: #a6a1b0; }

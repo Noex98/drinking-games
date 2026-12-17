@@ -5,6 +5,7 @@
   const H = HR;
   const SONG_URL = 'https://open.spotify.com/search/Opus%20Eric%20Prydz';
   let S; // game state
+  HR.track(() => S);
 
   H.setup({
     game: 'Opus',

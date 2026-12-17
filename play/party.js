@@ -22,6 +22,7 @@
   const MAX_RULES = 2;
 
   let S = null;
+  HR.track(() => S);
 
   HR.setup({
     game: 'Party mode',

@@ -312,6 +312,51 @@
   `;
   style.textContent += css2;
 
+  /* ---------- keep the screen on while a game is open ---------- */
+  let wake = null;
+  async function keepAwake() {
+    if (!('wakeLock' in navigator)) return;
+    const get = async () => { try { if (!wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch {} };
+    document.addEventListener('visibilitychange', get);
+    document.addEventListener('pointerdown', get, { once: true }); // some browsers need a tap first
+    get();
+  }
+
+  /* ---------- main page: "Who's playing?" card and recently played ---------- */
+  function recentAndCrew() {
+    const slot = document.getElementById('aj-top-slot');
+    if (!slot) return;
+    let names = [], recent = [];
+    try { names = (JSON.parse(store.get('hr.players')) || []).filter(n => (n || '').trim()); } catch {}
+    try { recent = JSON.parse(store.get('aj.recent')) || []; } catch {}
+    const parts = [];
+    if (!names.length) {
+      parts.push(el('a', { class: 'aj-crew-card', href: '#players' },
+        el('span', { class: 'aj-crew-ic', 'aria-hidden': 'true' }, '+'),
+        el('span', null, el('b', null, "Who's playing?"), el('span', null, 'Add names once. Every game uses them.'))));
+    }
+    if (recent.length) {
+      parts.push(el('div', { class: 'aj-recent' }, el('span', { class: 'aj-lbl' }, 'Play again'),
+        ...recent.map(r => el('a', { class: 'aj-recent-a', href: `play/${encodeURIComponent(r.id)}.html` }, r.name))));
+    }
+    slot.replaceChildren(...parts);
+  }
+  addEventListener('hashchange', () => { if (!location.hash) recentAndCrew(); });
+
+  const css3 = `
+  .aj-crew-card { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; border: 1px dashed #3a3542; color: #f1eee8; text-decoration: none; }
+  .aj-crew-card:hover { border-color: #ff4fb8; }
+  .aj-crew-ic { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #1d1b22; color: #ff4fb8; font: 900 1.6rem 'Big Shoulders Display', Impact, sans-serif; }
+  .aj-crew-card b { display: block; font: 900 1.4rem/1 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; }
+  .aj-crew-card span span { color: #a6a1b0; font-size: .9rem; }
+  .aj-recent { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+  .aj-recent .aj-lbl { font: 600 .72rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .05em; color: #a6a1b0; margin-right: 4px; }
+  .aj-recent-a { padding: 9px 14px; border-radius: 999px; border: 1px solid #27242d; background: #131217; color: #f1eee8; text-decoration: none; font: 600 .78rem 'IBM Plex Mono', monospace; text-transform: uppercase; }
+  .aj-recent-a::before { content: "▶ "; color: #ff4fb8; }
+  .aj-recent-a:hover { border-color: #ff4fb8; }
+  `;
+  style.textContent += css3;
+
   /* ---------- start ---------- */
   function start() {
     splash();
@@ -319,7 +364,9 @@
     document.querySelectorAll('[data-aj-penalty]').forEach(slot => slot.replaceChildren(AJ.penaltySwitch()));
     document.querySelectorAll('[data-aj-sound]').forEach(slot => slot.replaceChildren(AJ.soundButton()));
     const restart = document.querySelector('.bar [data-restart]');
-    if (restart) { const right = el('span', { class: 'aj-right' }); restart.replaceWith(right); right.append(AJ.soundButton(), restart); }
+    if (restart) { const right = el('span', { class: 'aj-right' }); restart.replaceWith(right); right.append(...[document.querySelector('.bar .hr-undo'), AJ.soundButton(), restart].filter(Boolean)); }
+    if (isPlay) keepAwake();
+    recentAndCrew();
     if (!store.get('aj.age')) welcome();
     if (isPlay && AJ.penalty() === 'drinks') waterBreaks();
     showInstall();

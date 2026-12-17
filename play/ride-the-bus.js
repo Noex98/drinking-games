@@ -23,6 +23,7 @@
     pyr: null,     // { cards: [{ card, row }], next, last }
     bus: null,     // { riders, ri, row, pos, pile, discard, attempts, last, results }
   };
+  HR.track(() => S);
 
   /* ---------- phase 1 questions ---------- */
 

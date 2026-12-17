@@ -49,6 +49,7 @@ if (typeof window !== 'undefined' && window.HR) (function () {
   const { el, btn } = HR;
 
   let S = null; // game state, see newGame()
+  HR.track(() => S);
 
   function newGame(players, opts) {
     S = {
@@ -131,12 +132,12 @@ if (typeof window !== 'undefined' && window.HR) (function () {
           btn('Roll', roll)),
       ];
     }
-    HR.render(el('div', { class: 'fade-in' },
+    HR.render(
       bar(),
       el('p', { class: 'kicker' }, `${me.name} · ${livesText(me.lives)}`),
       target(),
-      choices,
-      history()));
+      history(),
+      choices);
   }
 
   function rollDice() { return [HR.rollDie(), HR.rollDie()]; }
@@ -151,11 +152,11 @@ if (typeof window !== 'undefined' && window.HR) (function () {
 
   function cheers(dice) {
     for (const p of alive()) p.sips += 1;
-    HR.render(el('div', { class: 'fade-in' },
+    HR.render(
       bar(),
       HR.title('32: everyone drinks'),
       el('div', { class: 'dice-row' }, dice.map(v => HR.dieEl(v, { size: 'lg', roll: true }))),
-      btn('Roll again', roll)));
+      btn('Roll again', roll));
   }
 
   function showRoll(dice) {
@@ -165,10 +166,12 @@ if (typeof window !== 'undefined' && window.HR) (function () {
     const canTruth = options.includes(real);
     HR.render(el('div', { class: 'fade-in' },
       el('p', { class: 'kicker' }, `${P(S.turn).name} only`),
-      el('div', { class: 'dice-row' }, dice.map(v => HR.dieEl(v, { size: 'lg', roll: true }))),
-      el('div', { class: 'mia-mine' },
-        el('span', { class: 'big' }, real),
-        L.name(real) ? el('span', { class: 'muted' }, ' ', L.name(real)) : null),
+      HR.holdReveal(() => el('div', null,
+        el('div', { class: 'dice-row' }, dice.map(v => HR.dieEl(v, { size: 'lg', roll: true }))),
+        el('div', { class: 'mia-mine' },
+          el('span', { class: 'big' }, real),
+          L.name(real) ? el('span', { class: 'muted' }, ' ', L.name(real)) : null)),
+        el('div', { class: 'dice-row' }, dice.map(() => HR.dieEl(1, { size: 'lg', hidden: true })))),
       canTruth
         ? btn(`Announce ${real}`, () => announce(real, dice))
         : el('p', { class: 'center bad' }, `Lower than ${a.value}`),
@@ -233,7 +236,7 @@ if (typeof window !== 'undefined' && window.HR) (function () {
     const over = left.length <= 1;
     const starter = loser.out ? nextAlive(loser.id) : loser.id;
     S.turn = loser.id;
-    HR.render(el('div', { class: 'fade-in' },
+    HR.render(
       HR.turnBar(S.players, loser.id, p => p.out ? 'out' : String(p.lives)),
       HR.title(head),
       dice ? el('div', { class: 'dice-row' }, dice.map(v => HR.dieEl(v, { size: 'lg', roll: true }))) : null,
@@ -248,7 +251,7 @@ if (typeof window !== 'undefined' && window.HR) (function () {
         : btn(`Next: ${P(starter).name}`, () => {
           S.round = []; S.actual = null; S.roundNo++; S.turn = starter;
           startTurn();
-        })));
+        }));
   }
 
   function finish() {

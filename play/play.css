@@ -274,3 +274,30 @@ h1, h2 { text-shadow: none; }
 /* Setup list: coloured badge per player */
 #app .players li .badge { width: 34px; height: 34px; }
 #app .players li::before { content: none; }
+
+/* Setup: saved players as one line, settings row, undo in the top bar */
+.crew-sum { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.crew-sum-names { flex: 1; display: flex; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+.crew-sum-p { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; overflow-wrap: anywhere; }
+.crew-sum-p .badge { width: 26px; height: 26px; font-size: .9rem; }
+#app .crew-sum-edit { flex: none; width: auto; min-height: 40px; padding: 0 14px; margin: 0; }
+.setrow { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; margin: 22px 0 6px; }
+.setrow .lbl { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+#app .setrow .aj-pen button, #app .setrow .aj-sound { border-radius: 0 !important; }
+#app .setrow .aj-pen { border-radius: 10px !important; }
+#app .setrow .aj-sound { border-radius: 10px !important; }
+.hr-undo { background: none; border: 0; padding: 6px 6px; font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text); cursor: pointer; }
+.hr-undo span { font-size: 1rem; }
+.hr-undo:hover { color: var(--accent); }
+.hr-undo[hidden] { display: none; }
+
+/* Hold to reveal (secret dice) */
+.hold { position: relative; padding: 14px 10px 10px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; cursor: pointer;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.hold .hold-secret { display: none; }
+.hold.on { border-style: solid; border-color: var(--accent); }
+.hold.on .hold-cover { display: none; }
+.hold.on .hold-secret { display: block; }
+.hold-hint { margin: 8px 0 0; font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.hold.on .hold-hint { color: var(--accent); }
+.hold.on .hold-hint::after { content: " · let go to hide"; }

@@ -5,6 +5,7 @@
   const { el, btn } = HR;
 
   let S; // game state, see newGame()
+  HR.track(() => S);
 
   /* ---------- state ---------- */
 

@@ -50,3 +50,12 @@ The paper "bodega rulebook" look was rejected. The team picked dark nightlife in
 - **Pass the phone:** full screen in the next player's colour, tap anywhere.
 - **Rules pages:** icon tile + quick facts (players, gear, playable on phone).
 - **Splash:** animated AJ logo when the installed app opens.
+
+## Usability (Dec 2026)
+- **Players first:** with no saved players the main page shows "Who's playing?". Saved players show as one line in game setup, with Edit.
+- **Settings in games:** Drinks/Points and sound switches on every game's setup screen.
+- **What should we play?** (`#pick`): players, gear and vibe give the 3 best games.
+- **Play again:** last 3 games played at the top of the main page (`aj.recent`).
+- **Undo:** every game calls `HR.track(() => S)`; `HR.render` keeps state copies; Undo in the top bar.
+- **Hold to peek:** secret dice in Liar's Dice and Mia (`HR.holdReveal`).
+- **Screen stays on** during games (Wake Lock).

@@ -84,6 +84,7 @@
   const bidText = b => `${b.qty} ${b.qty === 1 ? FACE_ONE[b.face] : FACE_WORD[b.face]}`;
 
   let S = null; // game state
+  HR.track(() => S);
 
   function start(players, opts) {
     S = {
@@ -187,7 +188,7 @@
       preview.textContent = canRaise ? '' : 'Call liar';
     }
 
-    HR.render(el('div', { class: 'fade-in' },
+    HR.render(
       HR.turnBar(S.players.map(p => Object.assign({}, p, { out: p.dice === 0 })), me.id, chipExtra),
       el('p', { class: 'kicker' }, `${roundLabel()} · ${me.name}`),
       el('div', { class: 'bid-box' },
@@ -201,14 +202,15 @@
           el('span', { class: 'label' }, 'Dice'),
           el('div', { class: 'big' }, total))),
       el('h3', { class: 'label' }, 'Yours'),
-      el('div', { class: 'dice-row' }, me.roll.map(v => HR.dieEl(v, { roll: firstLook, mark: prev && Logic.counts(v, prev.face, S.wild) }))),
+      HR.holdReveal(() => el('div', { class: 'dice-row' }, me.roll.map(v => HR.dieEl(v, { roll: true, mark: prev && Logic.counts(v, prev.face, S.wild) }))),
+        el('div', { class: 'dice-row' }, me.roll.map(() => HR.dieEl(1, { hidden: true })))),
       el('h3', { class: 'label' }, prev ? 'Raise' : 'Open'),
       el('div', { class: 'stepper' }, el('span', { class: 'muted' }, 'Qty'), el('div', { class: 'step-ctl' }, qMinus, qtyVal, qPlus)),
       el('div', { class: 'stepper' }, el('span', { class: 'muted' }, 'Face'), el('div', { class: 'step-ctl' }, fMinus, faceVal, fPlus)),
       preview,
       bidBtn,
       btn('Liar!', callLiar, 'danger', { disabled: !prev }),
-    ));
+    );
     sync();
   }
 
@@ -264,7 +266,7 @@
           el('small', { class: 'muted' }, `${Logic.countMatches(p.roll, b.face, S.wild)} match`)),
         el('div', { class: 'dice-row tight' }, p.roll.map(v => HR.dieEl(v, { size: 'sm', roll: true, mark: Logic.counts(v, b.face, S.wild) })))));
 
-    HR.render(el('div', { class: 'fade-in' },
+    HR.render(
       el('p', { class: 'kicker' }, roundLabel()),
       el('div', { class: 'tally' },
         el('div', null, el('span', { class: 'label' }, 'Bid'), el('div', { class: 'big' }, b.qty)),
@@ -273,7 +275,7 @@
       rows,
       el('div', { class: 'result lose' }, el('div', null, verdict), el('b', null, consequence)),
       over ? btn('Results', finish) : btn('Next round', newRound),
-    ));
+    );
   }
 
   function finish() {
