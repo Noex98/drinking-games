@@ -12,11 +12,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AJ Games">
-<script src="../app.js" defer></script>
+<script src="../app.js?v=4" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="play.css?v=6">
+<link rel="stylesheet" href="play.css?v=7">
 <style>
   /* Party mode: one big card at a time, coloured by type */
   .pm-top { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
@@ -30,7 +30,9 @@
     background: color-mix(in srgb, var(--k) 12%, #131217); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); }
   .pm-kind { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--k); margin: 0 0 14px; }
   .pm-text { font: 600 clamp(1.45rem, 6vw, 2rem)/1.25 var(--body); margin: 0; overflow-wrap: anywhere; }
-  .pm-name { color: var(--k); font-weight: 600; }
+  .pm-name { color: var(--pc, var(--k)); font-weight: 600; }
+  #app.screen-in > .pm-card.fade-in { animation: deal .38s cubic-bezier(.2,.9,.3,1.1) both; }
+  @keyframes deal { from { opacity: 0; transform: translateX(40px) rotate(4deg) scale(.96); } }
   .pm-actions { margin-top: 16px; display: grid; gap: 10px; }
   .pm-actions .btn { margin: 0; }
   .pm-ask { margin: 0; text-align: center; color: var(--muted); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
@@ -44,9 +46,9 @@
   <a href="#" data-restart>Restart</a>
 </header>
 <main id="app"></main>
-<script src="shared.js"></script>
-<script src="prompts.js"></script>
-<script src="party-cards.js"></script>
-<script src="party.js"></script>
+<script src="shared.js?v=4"></script>
+<script src="prompts.js?v=4"></script>
+<script src="party-cards.js?v=4"></script>
+<script src="party.js?v=4"></script>
 </body>
 </html>

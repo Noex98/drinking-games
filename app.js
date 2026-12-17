@@ -170,6 +170,7 @@
       if (document.hidden || document.querySelector('.aj-veil')) return;
       if (Date.now() - (+store.get('aj.water') || 0) < WATER_EVERY) return;
       store.set('aj.water', String(Date.now()));
+      AJ.sfx('ding');
       const v = veil(
         el('h2', null, 'Water break'),
         el('p', null, 'Everyone grab a glass of water before the next round. Your tomorrow will thank you.'),
@@ -201,10 +202,124 @@
     navigator.serviceWorker.register(new URL('sw.js', ROOT)).catch(() => {});
   }
 
+  /* ---------- sound & vibration ----------
+   * All sounds are synthesised with Web Audio: no audio files, nothing copyrighted.
+   * AJ.sfx('flip' | 'dice' | 'win' | 'ding' | 'tap'). Muted with aj.sound = '0'. */
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  AJ.soundOn = () => store.get('aj.sound') !== '0';
+  let ctx = null;
+  const audio = () => {
+    if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  // iOS only allows audio after a tap: wake the audio context on the first one.
+  addEventListener('pointerdown', () => { if (AJ.soundOn()) audio(); }, { once: true, capture: true });
+
+  function tone(freq, at, dur, type = 'sine', vol = .18) {
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  function noise(at, dur, freq, vol = .25) {
+    const a = audio(); if (!a) return;
+    const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + at;
+    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8; g.gain.value = vol;
+    src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start(t);
+  }
+  const SFX = {
+    flip: () => { noise(0, .09, 2400, .35); tone(520, .02, .06, 'triangle', .05); },
+    dice: () => { for (let i = 0; i < 5; i++) noise(i * .07 + Math.random() * .03, .035, 1500 + Math.random() * 1500, .4); },
+    win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .35, 'triangle', .14)),
+    ding: () => { tone(880, 0, .4, 'sine', .14); tone(1320, .12, .5, 'sine', .1); },
+    tap: () => tone(700, 0, .05, 'sine', .06),
+  };
+  const lastPlayed = {};
+  AJ.sfx = function (name) {
+    if (!AJ.soundOn() || !SFX[name]) return;
+    const now = Date.now();
+    if (now - (lastPlayed[name] || 0) < 120) return; // several dice/cards at once = one sound
+    lastPlayed[name] = now;
+    try { SFX[name](); } catch {}
+  };
+  AJ.buzz = ms => { if (AJ.soundOn() && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate(ms); } catch {} };
+  // A light tick on every button press (Android; iPhones don't allow web vibration).
+  document.addEventListener('click', e => { if (e.target.closest('button, .btn, .play-btn, .party-cta')) AJ.buzz(8); }, true);
+
+  AJ.setSound = on => { store.set('aj.sound', on ? '1' : '0'); document.querySelectorAll('.aj-sound').forEach(paintSound); if (on) AJ.sfx('tap'); };
+  function paintSound(b) {
+    const on = AJ.soundOn();
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+  }
+  AJ.soundButton = () => { const b = el('button', { type: 'button', class: 'aj-sound', 'data-aj-keep': '' }); b.addEventListener('click', () => AJ.setSound(!AJ.soundOn())); paintSound(b); return b; };
+
+  /* ---------- confetti ---------- */
+  AJ.confetti = function (amount = 140) {
+    if (reduceMotion()) return;
+    const c = el('canvas', { class: 'aj-confetti', 'aria-hidden': 'true' });
+    document.body.append(c);
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
+    const g = c.getContext('2d');
+    const COLORS = ['#ff4fb8', '#3fe6ff', '#ffe14d', '#4dff9a', '#a873ff', '#ff9a3c'];
+    const bits = Array.from({ length: amount }, () => ({
+      x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35,
+      vx: (Math.random() - .5) * 26 * dpr, vy: (-Math.random() * 22 - 8) * dpr,
+      s: (6 + Math.random() * 6) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+      col: COLORS[Math.floor(Math.random() * COLORS.length)],
+    }));
+    const t0 = performance.now();
+    (function frame(t) {
+      const k = (t - t0) / 1800;
+      g.clearRect(0, 0, W, H);
+      for (const b of bits) {
+        b.vy += .7 * dpr; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.globalAlpha = Math.max(0, 1 - k * k);
+        g.fillStyle = b.col; g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); g.restore();
+      }
+      if (k < 1) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  };
+
+  /* ---------- launch splash (installed app only, once per launch) ---------- */
+  function splash() {
+    if (!standalone() || isPlay || sessionStorage.getItem('aj.splash') || reduceMotion()) return;
+    sessionStorage.setItem('aj.splash', '1');
+    const s = el('div', { class: 'aj-splash', 'aria-hidden': 'true' }, el('div', { class: 'aj-splash-mark' }, 'AJ'), el('div', { class: 'aj-splash-name' }, 'Games'));
+    document.body.append(s);
+    setTimeout(() => s.classList.add('out'), 900);
+    setTimeout(() => s.remove(), 1350);
+  }
+
+  const css2 = `
+  .aj-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1100; }
+  .aj-sound { width: 40px; height: 40px; display: inline-grid; place-items: center; padding: 0; background: none; border: 1px solid #27242d; border-radius: 10px; color: #f1eee8; cursor: pointer; }
+  .aj-sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .aj-sound[aria-pressed="false"] { color: #a6a1b0; }
+  .bar .aj-sound { width: 34px; height: 34px; border: 0; }
+  .bar .aj-right { display: inline-flex; align-items: center; gap: 6px; }
+  .aj-splash { position: fixed; inset: 0; z-index: 1200; display: grid; place-content: center; justify-items: center; gap: 14px; background: #0b0a0d; transition: opacity .45s; }
+  .aj-splash.out { opacity: 0; }
+  .aj-splash-mark { width: 112px; height: 112px; border-radius: 28px; background: #ff4fb8; color: #0b0a0d; display: grid; place-items: center; font: 900 3.4rem 'Big Shoulders Display', Impact, sans-serif; animation: aj-pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+  .aj-splash-name { font: 900 2rem 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #f1eee8; animation: aj-rise .5s .25s ease-out both; }
+  @keyframes aj-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
+  @keyframes aj-rise { from { transform: translateY(10px); opacity: 0; } }
+  `;
+  style.textContent += css2;
+
   /* ---------- start ---------- */
   function start() {
+    splash();
     if (AJ.penalty() === 'points') { document.documentElement.classList.add('aj-points'); startRewording(); }
     document.querySelectorAll('[data-aj-penalty]').forEach(slot => slot.replaceChildren(AJ.penaltySwitch()));
+    document.querySelectorAll('[data-aj-sound]').forEach(slot => slot.replaceChildren(AJ.soundButton()));
+    const restart = document.querySelector('.bar [data-restart]');
+    if (restart) { const right = el('span', { class: 'aj-right' }); restart.replaceWith(right); right.append(AJ.soundButton(), restart); }
     if (!store.get('aj.age')) welcome();
     if (isPlay && AJ.penalty() === 'drinks') waterBreaks();
     showInstall();

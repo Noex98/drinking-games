@@ -33,10 +33,29 @@
   HR.app = () => document.getElementById('app');
 
   // Replace the whole screen.
+  // Main buttons at the end of a screen go in a dock pinned to the bottom (thumb-friendly).
+  // A group counts too when it holds nothing but buttons (e.g. Red / Black).
+  const DOCKABLE = n => n.nodeType === 1 && (n.matches('.btn, .btn-row, .pm-actions') || n.dataset.dock != null
+    || (n.children.length > 0 && n.children.length <= 6 && [...n.children].every(c => c.matches('button, .btn'))));
   HR.render = function (...nodes) {
-    HR.app().replaceChildren(...nodes.flat(Infinity).filter(n => n != null && n !== false));
+    const list = nodes.flat(Infinity).filter(n => n != null && n !== false)
+      .map(n => n instanceof Node ? n : document.createTextNode(String(n)));
+    let i = list.length;
+    while (i > 0 && DOCKABLE(list[i - 1])) i--;
+    const body = list.slice(0, i), dock = list.slice(i);
+    const app = HR.app();
+    app.replaceChildren(...body, ...(dock.length ? [HR.el('div', { class: 'dock' }, dock)] : []));
+    app.classList.remove('screen-in'); void app.offsetWidth; app.classList.add('screen-in'); // replay the entrance
     window.scrollTo(0, 0);
   };
+
+  /* ---------- player colours ---------- */
+  HR.COLORS = ['#ff4fb8', '#3fe6ff', '#ffe14d', '#4dff9a', '#a873ff', '#ff9a3c', '#ff5a5a', '#5aa8ff', '#c6ff4d', '#ff8ad8'];
+  HR.color = id => HR.COLORS[((+id || 0) % HR.COLORS.length + HR.COLORS.length) % HR.COLORS.length];
+  HR.colorOf = name => { const i = (HR._lastPlayers || []).indexOf(name); return i < 0 ? null : HR.color(i); };
+  // A coloured round badge with the player's initial.
+  HR.badge = (name, id, size) => HR.el('span', { class: `badge${size ? ' ' + size : ''}`, style: { '--pc': id == null ? (HR.colorOf(name) || '#a6a1b0') : HR.color(id) }, 'aria-hidden': 'true' }, (name || '?').trim().charAt(0).toUpperCase());
+  const fx = (name) => window.AJ && AJ.sfx && AJ.sfx(name);
 
   // Button shortcut. variant: 'primary' (default) | 'ghost' | 'danger'
   HR.btn = (label, onClick, variant = 'primary', extra = {}) =>
@@ -86,6 +105,7 @@
   // A playing card element. opts: { faceDown, size: 'sm'|'md'|'lg', flip: animate a flip-in, onclick }
   HR.cardEl = function (card, opts = {}) {
     const size = opts.size || 'md';
+    if (opts.flip) fx('flip');
     if (opts.faceDown || !card) {
       return HR.el('div', { class: `pcard ${size} down`, onclick: opts.onclick, 'aria-label': 'Face-down card' });
     }
@@ -107,6 +127,7 @@
   HR.dieEl = function (value, opts = {}) {
     const size = opts.size || 'md';
     if (opts.hidden) return HR.el('div', { class: `die ${size} hidden`, 'aria-label': 'Hidden die' }, '?');
+    if (opts.roll) fx('dice');
     const cells = [];
     for (let i = 1; i <= 9; i++) cells.push(HR.el('i', { class: PIPS[value].includes(i) ? 'on' : '' }));
     return HR.el('div', { class: `die ${size}${opts.roll ? ' roll' : ''}${opts.mark ? ' mark' : ''}`, 'aria-label': `Die showing ${value}` }, cells);
@@ -123,11 +144,15 @@
   // Hides the screen until the named player taps. Resolves when they're ready.
   HR.handoff = function (name, note) {
     return new Promise(resolve => {
-      HR.render(HR.el('section', { class: 'handoff' },
+      const go = () => { fx('tap'); resolve(); };
+      const pc = HR.colorOf(name) || 'var(--accent)';
+      HR.render(HR.el('section', { class: 'handoff', style: { '--pc': pc }, role: 'button', tabindex: '0', 'aria-label': `${name}: tap to show`,
+        onclick: go, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } } },
+        HR.badge(name, null, 'xl'),
         HR.el('p', { class: 'kicker' }, 'Pass the phone to'),
         HR.el('h1', { class: 'title huge' }, name),
         note ? HR.el('p', { class: 'sub' }, note) : null,
-        HR.btn('Show me', resolve),
+        HR.el('p', { class: 'tap-hint' }, 'Tap anywhere when ready'),
       ));
     });
   };
@@ -163,6 +188,7 @@
     function draw() {
       const list = HR.el('ol', { class: 'players' }, names.map((n, i) =>
         HR.el('li', null,
+          HR.badge(n || String(i + 1), i),
           HR.el('input', {
             type: 'text', value: n, placeholder: `Player ${i + 1}`, maxlength: 16, autocomplete: 'off',
             oninput: e => { names[i] = e.target.value; saveNames(names); },
@@ -230,6 +256,8 @@
   /* HR.end({ title: 'Sofie wins', sub: '…', rows: [['Sofie', '12 sips'], …] })
    * Shows a summary with "Play again" (same players) and "New players". */
   HR.end = function ({ title, sub, rows }) {
+    fx('win');
+    setTimeout(() => window.AJ && AJ.confetti && AJ.confetti(), 150);
     HR.render(
       HR.el('p', { class: 'kicker' }, 'Game over'),
       HR.title(title, sub),
@@ -245,7 +273,8 @@
 
   // Row of player chips; `active` is the current player's id. extra(p) adds text after a name.
   HR.turnBar = (players, active, extra) => HR.el('div', { class: 'turnbar' }, players.map(p =>
-    HR.el('span', { class: `chip${p.id === active ? ' on' : ''}${p.out ? ' out' : ''}` }, p.name, extra ? HR.el('small', null, extra(p)) : null)));
+    HR.el('span', { class: `chip${p.id === active ? ' on' : ''}${p.out ? ' out' : ''}`, style: { '--pc': HR.color(p.id) } },
+      HR.el('i', { class: 'dot', 'aria-hidden': 'true' }), p.name, extra ? HR.el('small', null, extra(p)) : null)));
 
   // Tiny confirm dialog. Resolves true/false.
   HR.confirm = (text, yes = 'Yes', no = 'Cancel') => new Promise(resolve => {

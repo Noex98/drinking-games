@@ -40,3 +40,13 @@ The paper "bodega rulebook" look was rejected. The team picked dark nightlife in
 ## Name and icons (Dec 2026)
 - The app is called **AJ Games** (page titles, heading, pink "AJ" tab icon).
 - Game icons are duotone drawings (soft tinted fill + outline) on a rounded tile tinted in the category colour. Still no glow or gradients. Drawings live in `ICONS` in `index.html`; tile styles at the end of `themes/themes.css`.
+
+## Look & feel (Dec 2026)
+- **Motion:** screens ease in, cards flip in 3D, dice tumble, Party cards are dealt in, buttons press down. All off with "reduce motion".
+- **Sound & vibration:** synthesised in code (`AJ.sfx` in `app.js`), no audio files. Mute switch in the game top bar and on the Players page.
+- **Celebrations:** confetti on end screens and Party duels (`AJ.confetti`).
+- **Thumb-friendly:** in games, the buttons at the end of a screen go in a dock pinned to the bottom (`HR.render` in `shared.js`).
+- **Player colours:** each player gets a colour by seat (`HR.color`), used on badges, turn chips, pass-the-phone and Party names.
+- **Pass the phone:** full screen in the next player's colour, tap anywhere.
+- **Rules pages:** icon tile + quick facts (players, gear, playable on phone).
+- **Splash:** animated AJ logo when the installed app opens.

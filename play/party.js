@@ -116,6 +116,7 @@
       card.text = v.start;
       S.rules.push({ text: fill(v.start.split('. ')[0].replace(/\.$/, '') + '.', names), end: v.end, names, until: S.n + 4 + HR.randInt(5) });
       S.lastVirus = S.n;
+      card.sound = 'ding';
     } else card.text = drawFrom(type);
 
     S.n++; S.left--; S.lastType = type;
@@ -128,12 +129,15 @@
   function rich(text, names) {
     return text.split(/(\{[abc]\})/).map(part => {
       const m = /^\{([abc])\}$/.exec(part);
-      return m ? el('b', { class: 'pm-name' }, names[m[1]]) : part;
+      return m ? el('b', { class: 'pm-name', style: { '--pc': HR.colorOf(names[m[1]]) || 'var(--k)' } }, names[m[1]]) : part;
     });
   }
 
+  const cheer = () => { window.AJ && AJ.confetti(60); window.AJ && AJ.sfx('win'); };
+
   function show(card) {
     S.card = card;
+    if (window.AJ) AJ.sfx(card.sound || (card.type === 'cure' ? 'ding' : 'flip'));
     const k = KIND[card.type];
     const actions = [];
     if (card.type === 'dare') {
@@ -142,8 +146,8 @@
     } else if (card.type === 'duel' && card.b) {
       actions.push(el('p', { class: 'pm-ask' }, 'Who lost? Loser drinks 2.'));
       actions.push(el('div', { class: 'btn-row' },
-        btn(card.a.name, () => { card.a.duelsLost++; card.b.duelsWon++; next(); }, 'ghost'),
-        btn(card.b.name, () => { card.b.duelsLost++; card.a.duelsWon++; next(); }, 'ghost')));
+        btn(card.a.name, () => { card.a.duelsLost++; card.b.duelsWon++; cheer(); next(); }, 'ghost'),
+        btn(card.b.name, () => { card.b.duelsLost++; card.a.duelsWon++; cheer(); next(); }, 'ghost')));
     } else {
       actions.push(btn(card.type === 'cure' ? 'Got it' : 'Next', next));
     }

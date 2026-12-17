@@ -392,3 +392,30 @@ html.t-neonlite .toc .ic svg { width: 36px; height: 36px; }
 .party-cta b { font: 900 2rem/.95 var(--display); text-transform: uppercase; }
 .party-cta .pc-txt span { font-size: .92rem; opacity: .8; }
 .party-cta svg { flex: none; width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: #0b0a0d; fill: #ff4fb8; }
+
+/* Rules pages: icon tile + quick facts */
+.detail .hero { display: flex; align-items: center; gap: 18px; }
+.detail .hero-ic { flex: none; width: 76px; height: 76px; display: grid; place-items: center; border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 14%, #131217); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+.detail .hero-ic svg { width: 44px; height: 44px; fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.detail .hero-ic svg .d { fill: var(--c); fill-opacity: .3; }
+.detail .hero-ic svg .o { fill: color-mix(in srgb, var(--c) 14%, #131217); stroke: none; }
+.detail .hero-ic svg .f { fill: var(--c); stroke: none; }
+.detail .hero h2 { min-width: 0; overflow-wrap: anywhere; }
+.detail .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.detail .fact { padding: 7px 12px; border-radius: 999px; border: 1px solid #27242d; font: 600 .7rem var(--mono, monospace); text-transform: uppercase; letter-spacing: .05em; color: #f1eee8; }
+.detail .fact.k { color: var(--c); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.detail .play-btn { transition: transform .12s; }
+.detail .play-btn:active { transform: scale(.97); }
+
+/* Catalog: rows ease in one after another on load; open pages slide up */
+@media (prefers-reduced-motion: no-preference) {
+  .toc li { animation: row-in .35s cubic-bezier(.2,.8,.3,1) both; }
+  .toc li:nth-child(1) { animation-delay: .02s } .toc li:nth-child(2) { animation-delay: .05s } .toc li:nth-child(3) { animation-delay: .08s }
+  .toc li:nth-child(4) { animation-delay: .11s } .toc li:nth-child(5) { animation-delay: .14s } .toc li:nth-child(6) { animation-delay: .17s }
+  .toc li:nth-child(7) { animation-delay: .2s } .toc li:nth-child(n+8) { animation-delay: .23s }
+  .detail:target .page { animation: row-in .3s cubic-bezier(.2,.8,.3,1) both; }
+  .party-cta { animation: row-in .4s cubic-bezier(.2,.8,.3,1) both; }
+  .toc a:active, .party-cta:active { transform: scale(.98); }
+}
+@keyframes row-in { from { opacity: 0; transform: translateY(14px); } }

@@ -12,12 +12,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AJ Games">
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.8">
-<link rel="stylesheet" href="themes/themes.css?v=9">
+<link rel="stylesheet" href="themes/themes.css?v=10">
 <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
 </head>
 <body>
@@ -383,6 +383,7 @@
   <a href="#" class="close">← Back</a>
   <h2>Players</h2>
   <div class="aj-pen-row"><span class="aj-lbl">Penalty</span><span data-aj-penalty></span></div>
+  <div class="aj-pen-row"><span class="aj-lbl">Sound &amp; vibration</span><span data-aj-sound></span></div>
   <ol id="crew-list" class="crew-list"></ol>
   <button type="button" id="crew-add" class="crew-add">+ Add player</button>
   <button type="button" id="crew-clear" class="ed-del">Clear all</button>
@@ -477,6 +478,7 @@ function buildItems() {
   items = [...toc.querySelectorAll('li')].map(li => {
     setRange(li);
     addIcon(li);
+    decorateDetail(li);
     const page = document.getElementById(li.dataset.id);
     return { li, text: (li.textContent + ' ' + (li.dataset.eq || '') + ' ' + (EQ[li.dataset.eq] || '') + ' ' + (page ? page.textContent : '')).toLowerCase() };
   });
@@ -515,6 +517,27 @@ slider.value = saved >= 1 && saved <= 12 ? saved : 1;
 showCount();
 slider.addEventListener('input', () => { showCount(); localStorage.setItem(PKEY, JSON.stringify(+slider.value)); q.dispatchEvent(new Event('input')); });
 // player range for each card, read from its "3–8 players" / "3+ players" text
+// ---------- rules pages: big icon + quick facts at the top ----------
+const KCOL = { cards: '#ff5a5a', dice: '#3fe6ff', cups: '#ffe14d', music: '#a873ff', nothing: '#4dff9a' };
+function decorateDetail(li) {
+  const page = document.getElementById(li.dataset.id);
+  const h2 = page && page.querySelector('.page > h2');
+  if (!h2 || page.querySelector('.hero')) return;
+  const art = page.querySelector('.page');
+  art.style.setProperty('--c', KCOL[li.dataset.eq] || '#ff4fb8');
+  const hero = el('div', 'hero');
+  const ic = el('span', 'hero-ic');
+  ic.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[li.dataset.id] || ICONS[li.dataset.eq] || ICONS.cards}</svg>`;
+  h2.replaceWith(hero);
+  hero.append(ic, h2);
+  const facts = el('div', 'facts');
+  const meta = li.querySelector('.meta')?.textContent.trim();
+  if (meta) facts.append(el('span', 'fact', meta + ' players'));
+  facts.append(el('span', 'fact k', EQ[li.dataset.eq] || 'no gear'));
+  if (page.querySelector('.play-btn')) facts.append(el('span', 'fact', 'Play on the phone'));
+  (page.querySelector('.aka') || hero).after(facts);
+}
+
 function setRange(li) {
   const m = (li.querySelector('.meta')?.textContent || '').match(/(\d+)(?:[–-](\d+))?(\+)?/);
   if (m) { li.dataset.min = m[1]; li.dataset.max = m[2] || (m[3] ? '' : m[1]); }
