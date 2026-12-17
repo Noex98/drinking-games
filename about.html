@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About, privacy &amp; help · AJ Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23ff4fb8%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial Black,Arial,sans-serif%22 font-weight=%22900%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%230b0a0d%22%3EAJ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="How AJ Games handles your data, how to play safely, and where to get help.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AJ Games">
+<meta property="og:title" content="About, privacy &amp; help · AJ Games">
+<meta property="og:description" content="How AJ Games handles your data, how to play safely, and where to get help.">
+<meta property="og:url" content="https://noex98.github.io/drinking-games/about.html">
+<meta property="og:image" content="https://noex98.github.io/drinking-games/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AJ Games">
+<script src="app.js?v=7" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0b0a0d; --surface: #131217; --line: #27242d; --text: #f1eee8; --muted: #a6a1b0; --accent: #ff4fb8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 Archivo, system-ui, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 20px 80px; }
+  .back { display: inline-block; padding: 8px 0; color: var(--muted); text-decoration: none; font: 600 .75rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+  .back:hover { color: var(--accent); }
+  h1 { margin: 18px 0 6px; font: 900 clamp(2.6rem, 11vw, 4rem)/.9 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; }
+  h1 i { color: var(--accent); font-style: normal; }
+  .lead { color: var(--muted); margin: 0 0 30px; }
+  h2 { margin: 34px 0 10px; font: 600 .78rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  .card { padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .card p { margin: 0 0 10px; } .card p:last-child { margin: 0; }
+  a { color: var(--text); }
+  .help b { display: block; }
+  .help li { list-style: none; margin-left: -20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .help li:last-child { border: 0; }
+  .wipe { margin-top: 12px; min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid #ff5a5a; background: none; color: #ff5a5a; font: 600 .8rem 'IBM Plex Mono', monospace; text-transform: uppercase; cursor: pointer; }
+  .small { color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← Games</a>
+  <h1>About AJ Games<i>.</i></h1>
+  <p class="lead">Rules for the party classics, plus games you play together on one phone. Free, no account, no ads.</p>
+
+  <h2>Your privacy</h2>
+  <div class="card">
+    <ul>
+      <li><b>No account, no tracking.</b> AJ Games has no sign-up, no ads, no analytics and no cookies.</li>
+      <li><b>Everything stays on this phone.</b> Player names, favourites, your own games, house rules and card packs are saved in this browser only. We never see them.</li>
+      <li><b>Share links carry the cards.</b> When you share a card pack, its cards are inside the link itself. Anyone with the link can read them, so only share what you're happy for others to see.</li>
+      <li><b>Results pictures are made on your phone</b> and only go where you send them.</li>
+      <li><b>Fonts come from Google Fonts,</b> so Google can see that your device loaded them (your IP address), as with most websites.</li>
+    </ul>
+    <button type="button" class="wipe" id="wipe">Delete my data on this phone</button>
+    <p class="small" id="wipe-msg" role="status"></p>
+  </div>
+
+  <h2>Play safe</h2>
+  <div class="card">
+    <ul>
+      <li>For adults 18+ only.</li>
+      <li><b>Nobody has to drink.</b> Switch to <b>Points</b> and every game works alcohol-free. Anyone can sit out a round or skip a card.</li>
+      <li>Know your limits, eat first, and drink water. In drinks mode the app reminds you every 30 minutes.</li>
+      <li>Never drink and drive. Plan your way home before you start.</li>
+      <li>Look after each other. If someone has had too much, stop the game.</li>
+    </ul>
+  </div>
+
+  <h2>Need help?</h2>
+  <div class="card">
+    <p>If you're worried about your drinking or someone else's, talking helps. A doctor or a local support service can too.</p>
+    <ul class="help">
+      <li><b>Emergency</b>Call your local emergency number (112 in Europe, 911 in the US, 999 in the UK).</li>
+      <li><b>US: SAMHSA National Helpline</b>1-800-662-4357, free and confidential, 24/7.</li>
+      <li><b>UK: Drinkline</b>0300 123 1110, free and confidential.</li>
+    </ul>
+  </div>
+
+  <h2>The small print</h2>
+  <p class="small">The games here are traditional party games described in our own words. Music games name songs; they don't include any music or lyrics. AJ Games is a work in progress, so rules and features may change.</p>
+</main>
+<script>
+  document.getElementById('wipe').addEventListener('click', () => {
+    if (!confirm('Delete your players, favourites, own games, house rules, card packs and settings from this phone? This can\'t be undone.')) return;
+    try { Object.keys(localStorage).filter(k => /^(aj|hr)\./.test(k)).forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch {}
+    document.getElementById('wipe-msg').textContent = 'Done. Everything AJ Games saved on this phone is gone.';
+  });
+</script>
+</body>
+</html>
