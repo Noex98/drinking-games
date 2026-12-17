@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Party mode · AJ Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23ff4fb8%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial Black,Arial,sans-serif%22 font-weight=%22900%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%230b0a0d%22%3EAJ%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AJ Games">
+<script src="../app.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css?v=6">
+<style>
+  /* Party mode: one big card at a time, coloured by type */
+  .pm-top { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
+  .pm-count { font: 600 .75rem var(--mono); color: var(--muted); letter-spacing: .05em; }
+  .pm-end { background: none; border: 0; padding: 6px 0; font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); cursor: pointer; }
+  .pm-end:hover { color: var(--text); }
+  .pm-rules { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; }
+  .pm-rules-h { font: 600 .66rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #ff9a3c; margin-right: 2px; }
+  .pm-rule { font-size: .8rem; line-height: 1.3; padding: 6px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, #ff9a3c 45%, transparent); background: color-mix(in srgb, #ff9a3c 10%, transparent); }
+  .pm-card { min-height: 48vh; display: flex; flex-direction: column; justify-content: center; padding: 28px 24px; border-radius: 18px;
+    background: color-mix(in srgb, var(--k) 12%, #131217); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); }
+  .pm-kind { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--k); margin: 0 0 14px; }
+  .pm-text { font: 600 clamp(1.45rem, 6vw, 2rem)/1.25 var(--body); margin: 0; overflow-wrap: anywhere; }
+  .pm-name { color: var(--k); font-weight: 600; }
+  .pm-actions { margin-top: 16px; display: grid; gap: 10px; }
+  .pm-actions .btn { margin: 0; }
+  .pm-ask { margin: 0; text-align: center; color: var(--muted); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .pm-cure .pm-text { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html">← Games</a>
+  <span class="game">Party mode</span>
+  <a href="#" data-restart>Restart</a>
+</header>
+<main id="app"></main>
+<script src="shared.js"></script>
+<script src="prompts.js"></script>
+<script src="party-cards.js"></script>
+<script src="party.js"></script>
+</body>
+</html>

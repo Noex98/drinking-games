@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.8">
-<link rel="stylesheet" href="themes/themes.css?v=8">
+<link rel="stylesheet" href="themes/themes.css?v=9">
 <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"neonlite";if(t)document.documentElement.classList.add("t-"+t);})();</script>
 </head>
 <body>
@@ -31,6 +31,10 @@
 
 <main>
   <a class="newgame v-mine" href="#create">+ New game</a>
+  <a class="party-cta v-games" href="play/party.html">
+    <span class="pc-txt"><b>Start the party</b><span>Dares, votes, rules and mini-games, all mixed</span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </a>
   <input type="search" id="q" class="search" placeholder="Search" autocomplete="off">
   <div class="have" role="radiogroup" aria-label="Category">
     <input type="radio" name="cat" id="c-all" value="all" class="sr" checked><label for="c-all">All</label>

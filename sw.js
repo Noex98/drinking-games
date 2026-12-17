@@ -3,7 +3,7 @@
  * Google Fonts: cache first.
  * Bump VERSION when adding or renaming files.
  */
-const VERSION = 'aj-v1';
+const VERSION = 'aj-v2';
 const FILES = [
     './',
     'index.html',
@@ -28,6 +28,9 @@ const FILES = [
     'play/never-have-i-ever.html',
     'play/never-have-i-ever.js',
     'play/opus.html',
+    'play/party.html',
+    'play/party.js',
+    'play/party-cards.js',
     'play/opus.js',
     'play/play.css',
     'play/prompts.js',
