@@ -6,6 +6,8 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies.
 - `play/` – the playable games (one `.html` + `.js` per game, shared engine in `shared.js`, styles in `play.css`)
 - `themes/` – theme explorations; `themes/index.html` is the gallery. The default look is `t-neonlite`
 - `DESIGN.md` – design rules
+- `app.js` – loaded on every page: 18+ welcome, Drinks/Points penalty switch (points mode rewords every "drink"/"sip"), water-break reminder, install-as-app
+- `sw.js` + `manifest.webmanifest` + `icons/` – make it installable and playable offline. Add new files to the list in `sw.js` and bump its `VERSION`
 
 ## Run locally
 
