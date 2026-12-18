@@ -385,3 +385,6 @@ h1, h2 { text-shadow: none; }
 .house-box { margin: 6px 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border-left: 3px solid var(--accent); }
 .house-box .label { margin: 0 0 6px; }
 .house-box ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+
+/* Cards slide in from the side: never let that make the page scroll sideways */
+#app { overflow-x: clip; }
